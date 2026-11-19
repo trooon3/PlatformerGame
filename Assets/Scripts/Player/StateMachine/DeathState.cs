@@ -64,10 +64,12 @@ namespace Player.StateMachine
             while (timer < 2.5f)
             {
                 AnimatorStateInfo info = _animator.GetCurrentAnimatorStateInfo(0);
+
                 if (info.IsName("Die") && info.normalizedTime >= AnimationEndThreshold)
                 {
                     break;
                 }
+
                 timer += Time.deltaTime;
                 yield return null;
             }

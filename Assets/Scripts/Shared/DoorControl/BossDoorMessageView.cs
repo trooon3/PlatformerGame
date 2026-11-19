@@ -142,17 +142,20 @@ namespace DoorControl
                 _host.StopCoroutine(_temporaryMessageCoroutine);
                 _temporaryMessageCoroutine = null;
             }
+
             HideInteractionMessage();
 
             if (_currentTemporaryMessage != null)
             {
                 UnityEngine.Object.Destroy(_currentTemporaryMessage);
             }
+
             if (_ownsInteractionPrefab && _interactionMessagePrefab != null)
             {
                 UnityEngine.Object.Destroy(_interactionMessagePrefab);
                 _interactionMessagePrefab = null;
             }
+
             if (_ownsTemporaryPrefab && _temporaryMessagePrefab != null)
             {
                 UnityEngine.Object.Destroy(_temporaryMessagePrefab);
@@ -211,6 +214,7 @@ namespace DoorControl
                 {
                     elapsed += Time.deltaTime;
                 }
+
                 yield return null;
             }
 

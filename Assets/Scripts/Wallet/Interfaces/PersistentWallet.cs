@@ -17,6 +17,9 @@ namespace Foxberry
         private const float SyncDelay = 0.5f;
         private const int MinimumCoinAmount = 0;
 
+        private readonly IProgressPreferences _preferences = new UnityProgressPreferences();
+        private IGameProgressSave _save;
+
         [SerializeField]
         private CoinData _currentCoins;
 
@@ -88,7 +91,7 @@ namespace Foxberry
         {
             if (_preferences.HasKey(SaveKey) == false)
             {
-                _currentCoins = new CoinData();
+                _currentCoins = default;
 
                 return;
             }
@@ -100,8 +103,6 @@ namespace Foxberry
             _currentCoins = new CoinData(_currentCoins.Bronze, _currentCoins.Silver, _currentCoins.Gold);
         }
 
-        private readonly IProgressPreferences _preferences = new UnityProgressPreferences();
-        private IGameProgressSave _save;
 
         private void BindSave(IGameProgressSave save)
         {

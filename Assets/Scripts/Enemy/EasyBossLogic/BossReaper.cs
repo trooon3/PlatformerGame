@@ -349,6 +349,5 @@ namespace EasyBossLogic
         {
             _audio.Play(_dodgeSound, _soundEffectVolume);
         }
-
     }
 }

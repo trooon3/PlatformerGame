@@ -20,6 +20,7 @@ namespace Foxberry
                 {
                     _image = _panel.GetComponentInChildren<Image>(true);
                 }
+
                 if (_lockOverlay == null)
                 {
                     Transform overlay = _panel.transform.Find("LockOverlay");
@@ -36,6 +37,7 @@ namespace Foxberry
         public void SetVisible(bool visible)
         {
             IsVisible = visible && CanShow;
+
             if (_panel != null)
             {
                 _panel.SetActive(IsVisible);

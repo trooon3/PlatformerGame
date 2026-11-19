@@ -61,9 +61,9 @@ namespace ChestControl
         [SerializeField]
         private float _soundVolume = 1f;
         [FoldoutGroup("Save Settings")]
-        [SerializeField, HideInInspector]
+        [SerializeField][HideInInspector]
         private bool _isOpened;
-        [SerializeField, HideInInspector]
+        [SerializeField][HideInInspector]
         private bool _isKeySpawned = false;
         [SerializeField]
         private string _chestId;
@@ -73,7 +73,7 @@ namespace ChestControl
         private AudioSource _audioSource;
         private AudioController _audioController;
 
-        [FoldoutGroup("Runtime"), ShowInInspector]
+        [FoldoutGroup("Runtime")] [ShowInInspector]
         public bool IsOpened => _isOpened;
 
         private Animator CachedAnimator
@@ -102,19 +102,19 @@ namespace ChestControl
             }
         }
 
-        [FoldoutGroup("Runtime"), HorizontalGroup("Runtime/Button"), Button("Open")]
+        [FoldoutGroup("Runtime")] [HorizontalGroup("Runtime/Button")] [Button("Open")]
         public void Open()
         {
             SetOpened(true);
         }
 
-        [FoldoutGroup("Runtime"), HorizontalGroup("Runtime/Button"), Button("Close")]
+        [FoldoutGroup("Runtime")] [HorizontalGroup("Runtime/Button")] [Button("Close")]
         public void Close()
         {
             SetOpened(false);
         }
 
-        [FoldoutGroup("Runtime"), Button("Reset Chest")]
+        [FoldoutGroup("Runtime")] [Button("Reset Chest")]
         public void ResetChest()
         {
             _isOpened = false;

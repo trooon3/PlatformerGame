@@ -67,19 +67,22 @@ namespace Foxberry.Shop
         {
             bool isEnglish = LocalizationManager.CurrentLanguage == GameLanguage.English;
 
+            string message;
+
             if (item.IsSold && item.ItemId != ShopItemIds.RestoreArmor)
             {
-                _uiManager?.ShowPurchaseMessage(
-                    isEnglish ? "<color=yellow>Item already bought</color>"
-                                                          : "<color=yellow>Этот предмет уже куплен</color>");
+                message = isEnglish
+                    ? "<color=yellow>Item already bought</color>"
+                    : "<color=yellow>Этот предмет уже куплен</color>";
             }
             else
             {
-                _uiManager?.ShowPurchaseMessage(
-                    isEnglish
-                                                    ? "<color=red>Not enough funds or locked</color>"
-                                                    : "<color=red>Недостаточно средств или покупка недоступна</color>");
+                message = isEnglish
+                    ? "<color=red>Not enough funds or locked</color>"
+                    : "<color=red>Недостаточно средств или покупка недоступна</color>";
             }
+
+            _uiManager?.ShowPurchaseMessage(message);
         }
 
         private string GetCurrencyDescription(CoinType coinType)

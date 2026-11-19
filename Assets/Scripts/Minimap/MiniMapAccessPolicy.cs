@@ -46,6 +46,7 @@ namespace Foxberry
             {
                 return;
             }
+
             IsLocked = false;
             PlayerPrefs.SetInt(MapUnlockedKey, 1);
             PlayerPrefs.Save();
@@ -58,10 +59,12 @@ namespace Foxberry
             {
                 return true;
             }
+
             if (_shop == null)
             {
                 _shop = Object.FindFirstObjectByType<ShopManager>(FindObjectsInactive.Include);
             }
+
             return _shop != null && _shop.IsShopOpen;
         }
 
@@ -77,6 +80,7 @@ namespace Foxberry
             {
                 _hero = Object.FindFirstObjectByType<Hero>();
             }
+
             return _hero != null && _hero.AbilityManager != null && _hero.AbilityManager.HasMap;
         }
     }

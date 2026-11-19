@@ -258,6 +258,7 @@ namespace Foxberry.Shop
                     view.OnPointerSelected -= HandlePointerSelection;
                 }
             }
+
             _boundViews.Clear();
         }
 
@@ -323,26 +324,29 @@ namespace Foxberry.Shop
             if (item == null)
                 return;
 
-            if (item.CanBePurchased() == false)
+            bool isEnglish = LocalizationManager.CurrentLanguage == GameLanguage.English;
+
+            if (!item.CanBePurchased())
             {
                 _presenter.ShowCannotPurchaseMessage(item);
                 return;
             }
 
-            bool success = _purchaseHandler.TryPurchaseItem(item.ItemId);
-            bool isEnglish = LocalizationManager.CurrentLanguage == GameLanguage.English;
-
-            if (success == false)
+            if (!_purchaseHandler.TryPurchaseItem(item.ItemId))
             {
                 _uiManager?.ShowPurchaseMessage(
-                    isEnglish ? "<color=red>Failed to purchase</color>"
-                                                          : "<color=red>Не удалось купить предмет</color>");
+                    isEnglish
+                        ? "<color=red>Failed to purchase</color>"
+                        : "<color=red>Не удалось купить предмет</color>");
                 return;
             }
 
             item.Purchase();
 
-            _uiManager?.ShowPurchaseMessage(isEnglish ? "Purchase successful" : "Покупка успешна");
+            _uiManager?.ShowPurchaseMessage(
+                isEnglish
+                    ? "Purchase successful"
+                    : "Покупка успешна");
             _uiManager?.RefreshLastChanceItems();
 
             _presenter.UpdateUI();

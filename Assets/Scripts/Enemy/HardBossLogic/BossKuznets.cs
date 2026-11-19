@@ -124,6 +124,7 @@ namespace HardBossLogic
                 PlaySpinHitSound();
                 _lastSpinSoundTime = Time.time;
             }
+
             ApplyDamageInRadius(_spinRadius, _spinDamage);
         }
 
@@ -327,6 +328,7 @@ namespace HardBossLogic
                 damageable.TakeDamage(damage);
                 hitSuccessful = true;
             }
+
             return hitSuccessful;
         }
 
@@ -397,6 +399,5 @@ namespace HardBossLogic
             _lastMoveSoundTime = Time.time;
             _audio.Play(_moveSound, _soundEffectVolume);
         }
-
     }
 }

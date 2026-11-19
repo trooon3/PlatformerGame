@@ -5,6 +5,7 @@ namespace Player
 {
     public sealed class ArmorManager : MonoBehaviour, IArmorManager
     {
+        private readonly ArmorView _view = new ArmorView();
         private const int MinimumArmorValue = 0;
 
         [SerializeField]
@@ -18,7 +19,6 @@ namespace Player
         [SerializeField]
         private bool _useAudioController = true;
         private AudioController _audioController;
-        private readonly ArmorView _view = new ArmorView();
         private Hero _hero;
         private bool _isArmorUnlocked;
 

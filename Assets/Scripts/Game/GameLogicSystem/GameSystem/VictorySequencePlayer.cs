@@ -47,19 +47,23 @@ namespace Foxberry
                 _host.StopCoroutine(_videoCoroutine);
                 _videoCoroutine = null;
             }
+
             if (_victoryVideoPlayer != null)
             {
                 _victoryVideoPlayer.loopPointReached -= OnVideoFinished;
                 _victoryVideoPlayer.errorReceived -= OnVideoError;
             }
+
             if (_isVictorySequencePlaying)
             {
                 _isVictorySequencePlaying = false;
                 MiniMapController.IsCutscenePlaying = false;
+
                 if (_victoryVideoPlayer != null)
                 {
                     _victoryVideoPlayer.Stop();
                 }
+
                 if (_videoPanel != null)
                 {
                     _videoPanel.SetActive(false);

@@ -6,10 +6,10 @@ namespace GameLogic
 {
     public sealed class WalletManager : MonoBehaviour, IWalletManager
     {
-        private readonly WalletBalanceStore _storage = new WalletBalanceStore(new UnityProgressPreferences());
         private const int DefaultCoinAmount = 0;
         private const int MinimumCoinAmount = 0;
 
+        private readonly WalletBalanceStore _storage = new WalletBalanceStore(new UnityProgressPreferences());
         private readonly Dictionary<CoinType, int> _coins = new Dictionary<CoinType, int>();
 
         public event Action<CoinType, int> OnCoinsChanged;

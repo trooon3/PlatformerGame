@@ -108,6 +108,5 @@ namespace GameLogic
             _preferences.DeleteKey($"{ChestOpenedPrefix}{ChestOpenedSuffix}");
             _preferences.DeleteKey($"{ChestOpenedPrefix}{KeySpawnedSuffix}");
         }
-
     }
 }

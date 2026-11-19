@@ -13,7 +13,7 @@ namespace Player
         private float _movementSpeed = 3f;
         [SerializeField]
         private float _jumpForce = 8f;
-        [SerializeField, Range(0f, 1f)]
+        [SerializeField] [Range(0f, 1f)]
         private float _jumpCutMultiplier = 0.5f;
         [SerializeField]
         private float _slideSpeed = 5f;

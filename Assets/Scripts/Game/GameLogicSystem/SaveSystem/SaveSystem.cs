@@ -34,21 +34,21 @@ namespace GameLogic
             YG2.InterstitialAdvShow();
         }
 
-        public void MarkEnemyKilled(string enemyId)
+        public void MarkEnemyKilled(string id)
         {
-            if (string.IsNullOrEmpty(enemyId))
+            if (string.IsNullOrEmpty(id))
             {
                 return;
             }
 
             InitializeSaveDataIfNeeded();
 
-            if (CurrentSave.DefeatedEnemies.Contains(enemyId))
+            if (CurrentSave.DefeatedEnemies.Contains(id))
             {
                 return;
             }
 
-            CurrentSave.DefeatedEnemies.Add(enemyId);
+            CurrentSave.DefeatedEnemies.Add(id);
         }
 
         public void MarkHealthPickupCollected(string pickupId)
@@ -87,16 +87,16 @@ namespace GameLogic
             SaveToFile();
         }
 
-        public void UpdateAbilityData(AbilityManager abilityManager)
+        public void UpdateAbilityData(AbilityManager abilities)
         {
-            if (abilityManager == null)
+            if (abilities == null)
             {
                 return;
             }
 
             InitializeSaveDataIfNeeded();
 
-            CurrentSave.Abilities.Capture(abilityManager);
+            CurrentSave.Abilities.Capture(abilities);
 
             SaveToFile();
         }

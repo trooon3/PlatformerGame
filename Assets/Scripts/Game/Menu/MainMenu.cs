@@ -343,6 +343,7 @@ namespace Foxberry
                 {
                     SkipOrEndVideo();
                 }
+
                 return;
             }
 

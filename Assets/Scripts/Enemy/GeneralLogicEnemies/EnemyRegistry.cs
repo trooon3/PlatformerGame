@@ -17,6 +17,8 @@ namespace GeneralLogicEnemies
 
         private HashSet<string> _killedEnemies = new HashSet<string>();
 
+        private IGameProgressSave _save;
+
         public static event System.Action OnEnemyKilledGlobal;
 
         public static EnemyRegistry Instance { get; private set; }
@@ -135,8 +137,6 @@ namespace GeneralLogicEnemies
             }
         }
 
-        private IGameProgressSave _save;
-
         private void BindSave(IGameProgressSave save)
         {
             if (_save != null)
@@ -170,6 +170,7 @@ namespace GeneralLogicEnemies
             {
                 Instance = null;
             }
+
             CleanupEventSubscriptions();
         }
 

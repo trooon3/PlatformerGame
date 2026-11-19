@@ -440,6 +440,5 @@ namespace HardBossLogic
             _lastMoveSoundTime = Time.time;
             _audio.Play(GetRandomClip(_moveSound, _moveSoundVariations), _soundEffectVolume * MoveSoundVolumeMultiplier);
         }
-
     }
 }

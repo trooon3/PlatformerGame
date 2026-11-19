@@ -53,15 +53,18 @@ namespace Foxberry
         public void ToggleMiniMap()
         {
             EnsureInitialized();
+
             if (_access.IsLocked || !_view.CanShow || _access.MustClose(IsCutscenePlaying, _markers.HasPlayer))
             {
                 return;
             }
+
             if (_view.IsVisible)
             {
                 CloseMiniMap();
                 return;
             }
+
             _view.SetVisible(true);
             _markers.Refresh();
         }
@@ -83,6 +86,7 @@ namespace Foxberry
         public void SetMiniMap(int mapIndex)
         {
             EnsureInitialized();
+
             if (_locations.TrySelect(mapIndex))
             {
                 RefreshMap();
@@ -92,6 +96,7 @@ namespace Foxberry
         public void SetMiniMap(string locationName)
         {
             EnsureInitialized();
+
             if (_locations.TrySelect(locationName))
             {
                 RefreshMap();
@@ -112,6 +117,7 @@ namespace Foxberry
         private void OnDisable()
         {
             SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+
             if (_view != null)
             {
                 CloseMiniMap();
@@ -134,17 +140,21 @@ namespace Foxberry
                 _view.SetLocked(false);
                 return;
             }
+
             _access.RefreshUnlock();
             _view.SetLocked(_access.IsLocked);
+
             if (_access.IsLocked)
             {
                 CloseMiniMap();
                 return;
             }
+
             if (_input.IsTogglePressed())
             {
                 ToggleMiniMap();
             }
+
             if (_view.IsVisible)
             {
                 _markers.Refresh();
@@ -154,6 +164,7 @@ namespace Foxberry
         private void RefreshMap()
         {
             _view.ShowMap(_locations.CurrentMap);
+
             if (_view.IsVisible)
             {
                 _markers.Refresh();
@@ -175,6 +186,7 @@ namespace Foxberry
             {
                 return;
             }
+
             _locations = new MiniMapLocationSelector(_miniMapDataList);
             _input = new MiniMapInputHandler(_toggleKey);
             _access = new MiniMapAccessPolicy(_isMapLocked);

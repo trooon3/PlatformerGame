@@ -21,6 +21,7 @@ namespace Foxberry
             {
                 FindProvider();
             }
+
             return (_provider != null && _provider.IsOpenMapPressed) || Input.GetKeyDown(_toggleKey);
         }
 
@@ -36,6 +37,7 @@ namespace Foxberry
             {
                 _provider = Object.FindFirstObjectByType<LegacyInputProvider>();
             }
+
             if (_provider == null && YG2.envir.isMobile)
             {
                 _provider = Object.FindFirstObjectByType<JoystickInput>();

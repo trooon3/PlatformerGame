@@ -67,6 +67,7 @@ namespace Foxberry
             {
                 _playerMarker.gameObject.SetActive(false);
             }
+
             HideAllMapMarkers();
         }
 
@@ -78,6 +79,7 @@ namespace Foxberry
                 _playerMarker.anchoredPosition = _projection.ToUIPosition(_playerTransform.position);
                 UpdatePlayerMarkerRotation();
             }
+
             SetShopsPositions();
             UpdateKeyMarkers();
             UpdateCheckpointMarkers();

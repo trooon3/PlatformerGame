@@ -12,6 +12,9 @@ namespace Foxberry.Shop
         private const int PurchasedValue = 1;
         private const int NotPurchasedValue = 0;
 
+        private readonly IProgressPreferences _preferences = new UnityProgressPreferences();
+        private IGameProgressSave _save;
+
         public static ShopPurchaseHistory Instance { get; private set; }
 
         public void OnItemPurchased(string itemId, AbilityManager abilityManager)
@@ -86,9 +89,6 @@ namespace Foxberry.Shop
             _preferences.DeleteKey(ShopItemKeysList);
             _preferences.Save();
         }
-
-        private readonly IProgressPreferences _preferences = new UnityProgressPreferences();
-        private IGameProgressSave _save;
 
         private void OnDestroy()
         {

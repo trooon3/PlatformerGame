@@ -20,6 +20,7 @@ namespace Foxberry
             {
                 return Vector2.zero;
             }
+
             Vector2 offset = position - map.MapWorldCenter;
             return new Vector2(
                 ProjectAxis(offset.x, map.MapWorldSize.x, _uiSize.x),
@@ -35,10 +36,12 @@ namespace Foxberry
         private static float ProjectAxis(float offset, float worldSize, float uiSize)
         {
             const float Half = 0.5f;
+
             if (Mathf.Approximately(worldSize, 0f))
             {
                 return 0f;
             }
+
             return Mathf.Clamp(offset / (worldSize * Half), -1f, 1f) * uiSize * Half;
         }
     }

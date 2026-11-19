@@ -11,6 +11,8 @@ namespace GameLogic
         [SerializeField]
         private bool _shouldStartNewGame = false;
 
+        private IGameProgressSave _save;
+
         public static GameSession Instance { get; private set; }
 
         public void StartNewGame()
@@ -32,8 +34,6 @@ namespace GameLogic
             _shouldStartNewGame = true;
         }
 
-        private IGameProgressSave _save;
-
         private void BindSave(IGameProgressSave save)
         {
             _save = save;
@@ -47,10 +47,12 @@ namespace GameLogic
         private void OnDestroy()
         {
             GameSaveConnections.Disconnect(BindSave);
+
             if (Instance == this)
             {
                 Instance = null;
             }
+
             SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 

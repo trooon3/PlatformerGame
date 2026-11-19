@@ -65,7 +65,12 @@ namespace MiddleBossLogic
 
         private BossGolemState CurrentAnimatorState
         {
-            get => _animator != null ? (BossGolemState)_animator.GetInteger(StateParameterHash) : BossGolemState.Idle;
+            get
+            {
+                return _animator != null
+                    ? (BossGolemState)_animator.GetInteger(StateParameterHash)
+                    : BossGolemState.Idle;
+            }
             set
             {
                 if (_animator != null)
@@ -299,6 +304,5 @@ namespace MiddleBossLogic
         {
             _audio.Play(_deathSound, _soundEffectVolume);
         }
-
     }
 }

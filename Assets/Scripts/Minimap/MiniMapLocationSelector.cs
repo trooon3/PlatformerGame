@@ -24,6 +24,7 @@ namespace Foxberry
             {
                 return false;
             }
+
             CurrentMap = _maps[index];
             return true;
         }
@@ -34,6 +35,7 @@ namespace Foxberry
             {
                 return false;
             }
+
             for (int index = 0; index < _maps.Count; index++)
             {
                 if (_maps[index] != null && _maps[index].LocationName == locationName)
@@ -41,6 +43,7 @@ namespace Foxberry
                     return TrySelect(index);
                 }
             }
+
             return false;
         }
     }

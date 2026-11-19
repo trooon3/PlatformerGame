@@ -181,6 +181,7 @@ namespace DoorControl
                 {
                     _playerKeyCollection = Hero.Instance.GetComponentInParent<KeyCollection>();
                 }
+
                 return;
             }
 
