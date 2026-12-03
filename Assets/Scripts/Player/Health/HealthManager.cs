@@ -20,7 +20,7 @@ namespace Player
         [SerializeField]
         private LowHealthEffect _lowHealthEffect;
 
-        public static event System.Action<int> OnDamageTakenGlobal;
+        public static event System.Action<int> DamageTakenGlobal;
 
         public event System.Action<int> OnHealthChanged;
 
@@ -61,7 +61,7 @@ namespace Player
                 return;
             }
 
-            OnDamageTakenGlobal?.Invoke(damageAmount);
+            DamageTakenGlobal?.Invoke(damageAmount);
 
             int remainingDamage = damageAmount;
 

@@ -17,40 +17,24 @@ namespace MiddleBossLogic
 
         private static readonly int StateParameterHash = Animator.StringToHash("state");
 
-        [SerializeField]
-        private VideoPlayer _introVideoPlayer;
-        [SerializeField]
-        private GameObject _videoPanel;
-        [SerializeField]
-        private string _videoFileName = "Glinomes.mp4";
-        [SerializeField]
-        private Transform _groundCheckPoint;
-        [SerializeField]
-        private LayerMask _playerLayer;
-        [SerializeField]
-        private float _detectionRadius = 1f;
-        [SerializeField]
-        private float _moveSpeed = 2.5f;
-        [SerializeField]
-        private float _attackRange = 1.5f;
-        [SerializeField]
-        private float _attackCooldown = 2f;
-        [SerializeField]
-        private int _attackDamage = 1;
-        [SerializeField]
-        private float _hitStunDuration = 0.4f;
-        [SerializeField]
-        private AudioClip _bossMusic;
-        [SerializeField]
-        private AudioClip _attackSound;
-        [SerializeField]
-        private AudioClip _attackMissSound;
-        [SerializeField]
-        private AudioClip _takeDamageSound;
-        [SerializeField]
-        private AudioClip _deathSound;
-        [SerializeField]
-        private float _soundEffectVolume = DefaultSoundEffectVolume;
+        [SerializeField] private VideoPlayer _introVideoPlayer;
+        [SerializeField] private GameObject _videoPanel;
+        [SerializeField] private string _videoFileName = "Glinomes.mp4";
+        [SerializeField] private Transform _groundCheckPoint;
+        [SerializeField] private LayerMask _playerLayer;
+        [SerializeField] private float _detectionRadius = 1f;
+        [SerializeField] private float _moveSpeed = 2.5f;
+        [SerializeField] private float _attackRange = 1.5f;
+        [SerializeField] private float _attackCooldown = 2f;
+        [SerializeField] private int _attackDamage = 1;
+        [SerializeField] private float _hitStunDuration = 0.4f;
+        [SerializeField] private AudioClip _bossMusic;
+        [SerializeField] private AudioClip _attackSound;
+        [SerializeField] private AudioClip _attackMissSound;
+        [SerializeField] private AudioClip _takeDamageSound;
+        [SerializeField] private AudioClip _deathSound;
+        [SerializeField] private float _soundEffectVolume = DefaultSoundEffectVolume;
+
         private Animator _animator;
         private Rigidbody2D _rigidbody;
         private Transform _playerTransform;

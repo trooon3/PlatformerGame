@@ -43,16 +43,16 @@ namespace DoorControl
         private bool _hasShownAllBossesDefeatedMessage;
         private VictorySequencePlayer _victory;
 
-        public static event Action OnBossDoorOpenedGlobal;
+        public static event Action BossDoorOpenedGlobal;
 
         private void OnEnable()
         {
-            EnemyRegistry.OnEnemyKilledGlobal += OnEnemyKilled;
+            EnemyRegistry.EnemyKilledGlobal += OnEnemyKilled;
         }
 
         private void OnDisable()
         {
-            EnemyRegistry.OnEnemyKilledGlobal -= OnEnemyKilled;
+            EnemyRegistry.EnemyKilledGlobal -= OnEnemyKilled;
         }
 
         private void Start()
@@ -268,7 +268,7 @@ namespace DoorControl
         {
             _isOpened = true;
             _messages?.Dispose();
-            OnBossDoorOpenedGlobal?.Invoke();
+            BossDoorOpenedGlobal?.Invoke();
             _audioController?.PlayBossDoorOpenSound();
 
             _victory.Play();

@@ -7,12 +7,9 @@ namespace Foxberry
     [RequireComponent(typeof(Image))]
     public sealed class LocalizedImage : MonoBehaviour
     {
-        [SerializeField]
-        private Sprite _russianSprite;
-        [SerializeField]
-        private Sprite _englishSprite;
-        [SerializeField]
-        private Sprite _turkishSprite;
+        [SerializeField] private Sprite _russianSprite;
+        [SerializeField] private Sprite _englishSprite;
+        [SerializeField] private Sprite _turkishSprite;
         private Image _imageComponent;
 
         private void Awake()
@@ -22,13 +19,13 @@ namespace Foxberry
 
         private void OnEnable()
         {
-            LocalizationManager.OnLanguageChanged += UpdateImage;
+            LocalizationManager.LanguageChanged += UpdateImage;
             UpdateImage(LocalizationManager.CurrentLanguage);
         }
 
         private void OnDisable()
         {
-            LocalizationManager.OnLanguageChanged -= UpdateImage;
+            LocalizationManager.LanguageChanged -= UpdateImage;
         }
 
         private void UpdateImage(GameLanguage language)

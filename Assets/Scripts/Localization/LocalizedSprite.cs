@@ -21,13 +21,13 @@ namespace Foxberry
 
         private void OnEnable()
         {
-            LocalizationManager.OnLanguageChanged += UpdateSprite;
+            LocalizationManager.LanguageChanged += UpdateSprite;
             UpdateSprite(LocalizationManager.CurrentLanguage);
         }
 
         private void OnDisable()
         {
-            LocalizationManager.OnLanguageChanged -= UpdateSprite;
+            LocalizationManager.LanguageChanged -= UpdateSprite;
         }
 
         private void UpdateSprite(GameLanguage language)

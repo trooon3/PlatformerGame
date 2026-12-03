@@ -29,13 +29,13 @@ namespace AudioSystem
         {
             if (_isMusic)
             {
-                VolumeSettings.OnMusicVolumeChanged += UpdateVolume;
-                UpdateVolume(PlayerPrefs.GetFloat(MusicPrefsKey, DefaultVolume));
+                VolumeSettings.MusicVolumeChanged += OnVolumeChanged;
+                OnVolumeChanged(PlayerPrefs.GetFloat(MusicPrefsKey, DefaultVolume));
             }
             else
             {
-                VolumeSettings.OnSFXVolumeChanged += UpdateVolume;
-                UpdateVolume(PlayerPrefs.GetFloat(SFXPrefsKey, DefaultVolume));
+                VolumeSettings.SFXVolumeChanged += OnVolumeChanged;
+                OnVolumeChanged(PlayerPrefs.GetFloat(SFXPrefsKey, DefaultVolume));
             }
         }
 
@@ -43,15 +43,15 @@ namespace AudioSystem
         {
             if (_isMusic)
             {
-                VolumeSettings.OnMusicVolumeChanged -= UpdateVolume;
+                VolumeSettings.MusicVolumeChanged -= OnVolumeChanged;
             }
             else
             {
-                VolumeSettings.OnSFXVolumeChanged -= UpdateVolume;
+                VolumeSettings.SFXVolumeChanged -= OnVolumeChanged;
             }
         }
 
-        private void UpdateVolume(float globalVolume)
+        private void OnVolumeChanged(float globalVolume)
         {
             if (_audioSource != null)
             {

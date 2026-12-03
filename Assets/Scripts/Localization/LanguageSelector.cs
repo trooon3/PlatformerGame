@@ -17,7 +17,7 @@ namespace Foxberry
                 _languageDropdown.onValueChanged.AddListener(OnDropdownChanged);
             }
 
-            LocalizationManager.OnLanguageChanged += SyncDropdownUI;
+            LocalizationManager.LanguageChanged += SyncDropdownUI;
         }
 
         private void OnDisable()
@@ -27,7 +27,7 @@ namespace Foxberry
                 _languageDropdown.onValueChanged.RemoveListener(OnDropdownChanged);
             }
 
-            LocalizationManager.OnLanguageChanged -= SyncDropdownUI;
+            LocalizationManager.LanguageChanged -= SyncDropdownUI;
         }
 
         private void SyncDropdownUI(GameLanguage lang)

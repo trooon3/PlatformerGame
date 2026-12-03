@@ -11,7 +11,7 @@ namespace GameLogic
 
         private static bool _isApplyingLanguage = false;
 
-        public static event Action<GameLanguage> OnLanguageChanged;
+        public static event Action<GameLanguage> LanguageChanged;
 
         public static GameLanguage CurrentLanguage { get; private set; }
 
@@ -27,7 +27,7 @@ namespace GameLogic
             PlayerPrefs.Save();
 
             ApplyToYG(newLanguage);
-            OnLanguageChanged?.Invoke(CurrentLanguage);
+            LanguageChanged?.Invoke(CurrentLanguage);
         }
 
         public static string GetLocalizedVideoUrl(string fileNameRu, string fileNameEn, string fileNameTr = "")
@@ -71,7 +71,7 @@ namespace GameLogic
                 CurrentLanguage = (GameLanguage)savedLang;
 
                 ApplyToYG(CurrentLanguage);
-                OnLanguageChanged?.Invoke(CurrentLanguage);
+                LanguageChanged?.Invoke(CurrentLanguage);
             }
             else
             {
@@ -81,7 +81,7 @@ namespace GameLogic
                 PlayerPrefs.Save();
 
                 ApplyToYG(CurrentLanguage);
-                OnLanguageChanged?.Invoke(CurrentLanguage);
+                LanguageChanged?.Invoke(CurrentLanguage);
             }
         }
 

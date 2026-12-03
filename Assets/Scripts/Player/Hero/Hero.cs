@@ -44,7 +44,7 @@ namespace Player
         private GroundSensor _groundCheck;
         private IInputProvider _inputProvider;
 
-        public static event System.Action OnHeroDiedGlobal;
+        public static event System.Action HeroDiedGlobal;
 
         public static Hero Instance { get; private set; }
 
@@ -331,7 +331,7 @@ namespace Player
             }
 
             _isDead = true;
-            OnHeroDiedGlobal?.Invoke();
+            HeroDiedGlobal?.Invoke();
 
             AudioController?.PlayDeathSound();
             StopMovementSounds();

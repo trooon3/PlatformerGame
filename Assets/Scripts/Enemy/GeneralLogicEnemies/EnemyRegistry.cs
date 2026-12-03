@@ -19,7 +19,7 @@ namespace GeneralLogicEnemies
 
         private IGameProgressSave _save;
 
-        public static event System.Action OnEnemyKilledGlobal;
+        public static event System.Action EnemyKilledGlobal;
 
         public static EnemyRegistry Instance { get; private set; }
 
@@ -62,7 +62,7 @@ namespace GeneralLogicEnemies
                 return;
             }
 
-            OnEnemyKilledGlobal?.Invoke();
+            EnemyKilledGlobal?.Invoke();
 
             _save?.MarkEnemyKilled(enemyId);
 

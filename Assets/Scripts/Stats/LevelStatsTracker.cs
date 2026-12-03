@@ -16,13 +16,9 @@ namespace Foxberry
         private bool _isTracking = true;
 
         public static LevelStatsTracker Instance { get; private set; }
-
         public float TimeInSeconds => _persistentTime;
-
         public int TotalDamageTaken => _persistentDamage;
-
         public int TotalDeaths => _persistentDeaths;
-
         public int TotalScore => _persistentScore;
 
         public static void ResetAllStats()
@@ -43,18 +39,18 @@ namespace Foxberry
 
         private void OnEnable()
         {
-            HealthManager.OnDamageTakenGlobal += AddDamage;
-            Hero.OnHeroDiedGlobal += AddDeath;
-            EnemyRegistry.OnEnemyKilledGlobal += AddScore;
-            BossDoor.OnBossDoorOpenedGlobal += CompleteLevel;
+            HealthManager.DamageTakenGlobal += AddDamage;
+            Hero.HeroDiedGlobal += AddDeath;
+            EnemyRegistry.EnemyKilledGlobal += AddScore;
+            BossDoor.BossDoorOpenedGlobal += CompleteLevel;
         }
 
         private void OnDisable()
         {
-            HealthManager.OnDamageTakenGlobal -= AddDamage;
-            Hero.OnHeroDiedGlobal -= AddDeath;
-            EnemyRegistry.OnEnemyKilledGlobal -= AddScore;
-            BossDoor.OnBossDoorOpenedGlobal -= CompleteLevel;
+            HealthManager.DamageTakenGlobal -= AddDamage;
+            Hero.HeroDiedGlobal -= AddDeath;
+            EnemyRegistry.EnemyKilledGlobal -= AddScore;
+            BossDoor.BossDoorOpenedGlobal -= CompleteLevel;
         }
 
         private void Update()
@@ -89,7 +85,6 @@ namespace Foxberry
                 return;
 
             _isTracking = false;
-            Debug.Log("Уровень завершен. Запускаем поочередную отправку рекордов...");
 
             StartCoroutine(SendLeaderboardsRoutine());
         }

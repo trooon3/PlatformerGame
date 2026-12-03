@@ -11,16 +11,13 @@ namespace Foxberry
         private const string SFXPrefsKey = "SFXVolume";
         private const float DefaultVolume = 0.8f;
 
-        [SerializeField]
-        private AudioController _audioController;
-        [SerializeField]
-        private Slider _musicSlider;
-        [SerializeField]
-        private Slider _sfxSlider;
+        [SerializeField] private AudioController _audioController;
+        [SerializeField] private Slider _musicSlider;
+        [SerializeField] private Slider _sfxSlider;
 
-        public static event Action<float> OnMusicVolumeChanged;
+        public static event Action<float> MusicVolumeChanged;
 
-        public static event Action<float> OnSFXVolumeChanged;
+        public static event Action<float> SFXVolumeChanged;
 
         private void Start()
         {
@@ -87,7 +84,7 @@ namespace Foxberry
                 _audioController.SetMusicVolume(volume);
             }
 
-            OnMusicVolumeChanged?.Invoke(volume);
+            MusicVolumeChanged?.Invoke(volume);
         }
 
         private void SetSFXVolume(float volume)
@@ -99,7 +96,7 @@ namespace Foxberry
                 _audioController.SetSoundEffectsVolume(volume);
             }
 
-            OnSFXVolumeChanged?.Invoke(volume);
+            SFXVolumeChanged?.Invoke(volume);
         }
     }
 }

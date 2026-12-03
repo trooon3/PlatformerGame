@@ -7,15 +7,9 @@ namespace Foxberry
     [RequireComponent(typeof(TMP_Text))]
     public sealed class LocalizedText : MonoBehaviour
     {
-        [TextArea(2, 5)]
-        [SerializeField]
-        private string _russianText;
-        [TextArea(2, 5)]
-        [SerializeField]
-        private string _englishText;
-        [TextArea(2, 5)]
-        [SerializeField]
-        private string _turkishText;
+        [TextArea(2, 5)] [SerializeField] private string _russianText;
+        [TextArea(2, 5)] [SerializeField] private string _englishText;
+        [TextArea(2, 5)] [SerializeField] private string _turkishText;
         private TMP_Text _textComponent;
 
         private void Awake()
@@ -25,13 +19,13 @@ namespace Foxberry
 
         private void OnEnable()
         {
-            LocalizationManager.OnLanguageChanged += UpdateText;
+            LocalizationManager.LanguageChanged += UpdateText;
             UpdateText(LocalizationManager.CurrentLanguage);
         }
 
         private void OnDisable()
         {
-            LocalizationManager.OnLanguageChanged -= UpdateText;
+            LocalizationManager.LanguageChanged -= UpdateText;
         }
 
         private void UpdateText(GameLanguage language)
