@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Controller
 {
-    public sealed class LocationTrigger : MonoBehaviour, ILocationTrigger
+    public sealed class LocationTriggerZone : MonoBehaviour, ILocationTrigger
     {
         [SerializeField]
         private string _locationName = "MiddleLevel";

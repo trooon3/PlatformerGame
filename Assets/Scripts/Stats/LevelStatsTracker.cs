@@ -49,7 +49,7 @@ namespace Controller
             HealthManager.OnDamageTakenGlobal += OnDamageTaken;
             Hero.OnHeroDiedGlobal += OnHeroDied;
             EnemyRegistry.OnEnemyKilledGlobal += OnEnemyKilled;
-            BossDoor.OnBossDoorOpenedGlobal += OnBossDoorOpened;
+            BossDoorInteraction.OnBossDoorOpenedGlobal += OnBossDoorOpened;
         }
 
         private void OnDisable()
@@ -57,7 +57,7 @@ namespace Controller
             HealthManager.OnDamageTakenGlobal -= OnDamageTaken;
             Hero.OnHeroDiedGlobal -= OnHeroDied;
             EnemyRegistry.OnEnemyKilledGlobal -= OnEnemyKilled;
-            BossDoor.OnBossDoorOpenedGlobal -= OnBossDoorOpened;
+            BossDoorInteraction.OnBossDoorOpenedGlobal -= OnBossDoorOpened;
         }
 
         private void Update()

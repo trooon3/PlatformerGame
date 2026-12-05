@@ -10,7 +10,7 @@ using UnityEngine.Video;
 
 namespace DoorControl
 {
-    public sealed class BossDoor : MonoBehaviour
+    public sealed class BossDoorInteraction : MonoBehaviour
     {
         private const string PlayerTag = "Player";
         private const float MessageDisplayDuration = 2f;

@@ -28,7 +28,7 @@ namespace Player.Abilities
 
         public void NotifyHealthPickups()
         {
-            var pickups = Object.FindObjectsByType<HealthPickup>(FindObjectsSortMode.None);
+            var pickups = Object.FindObjectsByType<HealthItem>(FindObjectsSortMode.None);
             foreach (var pickup in pickups)
             {
                 pickup?.RefreshPickupState();

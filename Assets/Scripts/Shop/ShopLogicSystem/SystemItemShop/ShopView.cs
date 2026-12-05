@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace Controller.Shop
 {
-    public sealed class ShopUIManager : MonoBehaviour
+    public sealed class ShopView : MonoBehaviour
     {
         private readonly Dictionary<CoinType, List<ShopItemView>> _itemViewsByCurrency = new Dictionary<CoinType, List<ShopItemView>>();
         [SerializeField]

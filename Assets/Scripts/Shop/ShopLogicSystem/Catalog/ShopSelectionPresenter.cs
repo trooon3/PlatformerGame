@@ -5,10 +5,10 @@ namespace Controller.Shop
 {
     public sealed class ShopSelectionPresenter
     {
-        private readonly ShopUIManager _uiManager;
+        private readonly ShopView _uiManager;
         private readonly ShopNavigationController _navigationController;
 
-        public ShopSelectionPresenter(ShopUIManager view, ShopNavigationController navigation)
+        public ShopSelectionPresenter(ShopView view, ShopNavigationController navigation)
         {
             _uiManager = view;
             _navigationController = navigation;

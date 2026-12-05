@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Traps
 {
-    public sealed class LightningTrap : MonoBehaviour
+    public sealed class LightningStrikeTrap : MonoBehaviour
     {
         private const string ActivateTriggerName = "Activate";
         private const string PlayerTagDefault = "Player";
@@ -22,7 +22,7 @@ namespace Traps
         [SerializeField]
         private Vector2 _damageAreaOffset = Vector2.zero;
         [SerializeField]
-        private LightningTrapSoundController _soundController;
+        private LightningTrapAudio _soundController;
         [SerializeField]
         private bool _usePositionActivation = false;
         [SerializeField]
@@ -97,7 +97,7 @@ namespace Traps
             _soundController?.StopSound();
         }
 
-        public void SetSoundController(LightningTrapSoundController controller)
+        public void SetSoundController(LightningTrapAudio controller)
         {
             _soundController = controller;
         }
@@ -195,12 +195,12 @@ namespace Traps
         {
             if (_soundController == null)
             {
-                _soundController = GetComponent<LightningTrapSoundController>();
+                _soundController = GetComponent<LightningTrapAudio>();
             }
 
             if (_soundController == null)
             {
-                _soundController = gameObject.AddComponent<LightningTrapSoundController>();
+                _soundController = gameObject.AddComponent<LightningTrapAudio>();
             }
         }
 

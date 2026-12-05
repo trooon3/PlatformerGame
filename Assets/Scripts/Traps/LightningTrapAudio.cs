@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Traps
 {
     [RequireComponent(typeof(AudioSource))]
-    public sealed class LightningTrapSoundController : MonoBehaviour
+    public sealed class LightningTrapAudio : MonoBehaviour
     {
         private const string PlayerTag = "Player";
         private const float DefaultVolume = 1f;

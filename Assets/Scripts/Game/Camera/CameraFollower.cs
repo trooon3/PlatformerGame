@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Controller
 {
-    public sealed class CameraFollow : MonoBehaviour
+    public sealed class CameraFollower : MonoBehaviour
     {
         private const string PlayerTag = "Player";
         [SerializeField]

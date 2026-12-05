@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Controller
 {
-    public sealed class HealthPickup : MonoBehaviour
+    public sealed class HealthItem : MonoBehaviour
     {
         private const string PlayerTag = "Player";
         private const float DestroyDelay = 2f;

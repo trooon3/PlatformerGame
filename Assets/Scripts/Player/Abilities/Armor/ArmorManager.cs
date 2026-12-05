@@ -6,7 +6,7 @@ namespace Player
     public sealed class ArmorManager : MonoBehaviour, IArmorManager
     {
         private const int MinimumArmorValue = 0;
-        private readonly ArmorView _view = new ArmorView();
+        private readonly ArmorPanel _view = new ArmorPanel();
         [SerializeField]
         private int _maxArmor = 6;
         [SerializeField]

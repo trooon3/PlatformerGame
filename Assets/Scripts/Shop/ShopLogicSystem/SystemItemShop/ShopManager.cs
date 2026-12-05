@@ -13,7 +13,7 @@ namespace Controller.Shop
         private const string VerticalAxisName = "Vertical";
         private readonly List<ShopItemView> _boundViews = new List<ShopItemView>();
         [SerializeField]
-        private ShopUIManager _uiManager;
+        private ShopView _uiManager;
         private ShopItemPurchaseHandler _purchaseHandler;
         [SerializeField]
         private Button _closeButton;
@@ -111,7 +111,7 @@ namespace Controller.Shop
 
             if (_uiManager == null)
             {
-                _uiManager = GetComponentInChildren<ShopUIManager>(true);
+                _uiManager = GetComponentInChildren<ShopView>(true);
             }
 
             if (_uiManager != null && _uiManager.BuyButton != null)
@@ -125,7 +125,7 @@ namespace Controller.Shop
             _purchaseHandler = new ShopItemPurchaseHandler(hero, armorManager, this, () => WalletManager.Instance);
             if (_uiManager == null)
             {
-                _uiManager = GetComponentInChildren<ShopUIManager>(true);
+                _uiManager = GetComponentInChildren<ShopView>(true);
             }
 
             if (_uiManager != null)
@@ -158,7 +158,7 @@ namespace Controller.Shop
 
             if (_uiManager == null)
             {
-                _uiManager = GetComponentInChildren<ShopUIManager>(true);
+                _uiManager = GetComponentInChildren<ShopView>(true);
             }
 
             if (_purchaseHandler == null)

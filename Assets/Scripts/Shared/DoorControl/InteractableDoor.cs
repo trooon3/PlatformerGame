@@ -8,7 +8,7 @@ using YG;
 
 namespace DoorControl
 {
-    public sealed class Door : MonoBehaviour, IOpenable
+    public sealed class InteractableDoor : MonoBehaviour, IOpenable
     {
         private const float BoxRotationAngle = 0f;
         [SerializeField]

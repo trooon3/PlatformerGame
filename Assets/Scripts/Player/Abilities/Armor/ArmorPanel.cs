@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace Player
 {
-    internal sealed class ArmorView
+    internal sealed class ArmorPanel
     {
         private const string ArmorPanelName = "ArmorPanel_Runtime";
         private const float DisabledArmorAlpha = 0.3f;
