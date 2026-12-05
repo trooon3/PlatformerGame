@@ -8,6 +8,7 @@ ScriptedImporter:
   assetBundleName: 
   assetBundleVariant: 
   script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  importerVersion: 2
   textureImporterSettings:
     alphaSource: 1
     mipMapMode: 0
@@ -77,6 +78,7 @@ ScriptedImporter:
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
     generateAnimationClips: 1
@@ -89,6 +91,7 @@ ScriptedImporter:
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
     generateAnimationClips: 1
@@ -1342,494 +1345,560 @@ ScriptedImporter:
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
-    guid: -1721356874
+    uuid:
+      value0: 2992404494
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: -1302562802
     name: main project
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: main project_Frame_0
+    - name: Frame_0
       frameIndex: 0
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: 0daca2ffcad89e14e98b29c850d16b3f
-    - name: main project_Frame_1
+    - name: Frame_1
       frameIndex: 1
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 60
       spriteId: b65a27e4e3ff52441a810285a83fd51c
-    - name: main project_Frame_2
+    - name: Frame_2
       frameIndex: 2
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 60
       spriteId: 1ee2302076b7fdd4d981029b25d22f10
-    - name: main project_Frame_3
+    - name: Frame_3
       frameIndex: 3
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 22
         width: 45
         height: 57
       spriteId: f4646ec6d8dd06a45b5647baddac9753
-    - name: main project_Frame_4
+    - name: Frame_4
       frameIndex: 4
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: 8801334ca7c1e75458798dbe50e6fb6e
-    - name: main project_Frame_5
+    - name: Frame_5
       frameIndex: 5
+      additiveSortOrder: 0
       cellRect:
         x: 30
         y: 19
         width: 31
         height: 66
       spriteId: 139edf4cc93136448ba8d10c96dbaffd
-    - name: main project_Frame_6
+    - name: Frame_6
       frameIndex: 6
+      additiveSortOrder: 0
       cellRect:
         x: 30
         y: 17
         width: 66
         height: 71
       spriteId: 355b35803c99e7a438ab19c58d71b501
-    - name: main project_Frame_7
+    - name: Frame_7
       frameIndex: 7
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 59
         height: 54
       spriteId: b5c2836b71633d24d91508ed5c48aa2f
-    - name: main project_Frame_8
+    - name: Frame_8
       frameIndex: 8
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 54
       spriteId: 785c156668aa8ae448c441059abed469
-    - name: main project_Frame_9
+    - name: Frame_9
       frameIndex: 9
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 48
         height: 67
       spriteId: 6c2efa885376f1148a252907c13e427b
-    - name: main project_Frame_10
+    - name: Frame_10
       frameIndex: 10
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 39
         height: 65
       spriteId: 3b34a3d996b12ec499ac972365ec30d0
-    - name: main project_Frame_11
+    - name: Frame_11
       frameIndex: 11
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 30
         height: 65
       spriteId: 179ba8bdfda78a249b341e346b3455ae
-    - name: main project_Frame_12
+    - name: Frame_12
       frameIndex: 12
+      additiveSortOrder: 0
       cellRect:
         x: 27
         y: 17
         width: 31
         height: 64
       spriteId: 6453c34533a459c4cb943085167647a4
-    - name: main project_Frame_13
+    - name: Frame_13
       frameIndex: 13
+      additiveSortOrder: 0
       cellRect:
         x: 18
         y: 17
         width: 76
         height: 55
       spriteId: bb62bc3793cc42a4f881041ec6eaa12a
-    - name: main project_Frame_14
+    - name: Frame_14
       frameIndex: 14
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 60
         height: 55
       spriteId: 15c41855a68ae7d418f02d1cfdb38c64
-    - name: main project_Frame_15
+    - name: Frame_15
       frameIndex: 15
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 59
         height: 55
       spriteId: 0831facdfedb00647bb76caa682115b1
-    - name: main project_Frame_16
+    - name: Frame_16
       frameIndex: 16
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: 72b4605bd642dcb4e914e9b1f8d3ca85
-    - name: main project_Frame_17
+    - name: Frame_17
       frameIndex: 17
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: 2d7a4a1df05589a40a14b8a3f87fbf73
-    - name: main project_Frame_18
+    - name: Frame_18
       frameIndex: 18
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 61
       spriteId: 1884e0b29a538f04b96f15fda443ee0f
-    - name: main project_Frame_19
+    - name: Frame_19
       frameIndex: 19
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 61
       spriteId: 620f1a4952924084aba38a445e8fb712
-    - name: main project_Frame_20
+    - name: Frame_20
       frameIndex: 20
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 60
       spriteId: d87fcee6458d3544dbca5069979b05d8
-    - name: main project_Frame_21
+    - name: Frame_21
       frameIndex: 21
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 60
       spriteId: 793da01a19a824148b2b211a3cd3e6ab
-    - name: main project_Frame_22
+    - name: Frame_22
       frameIndex: 22
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 63
       spriteId: bf31919fb77abb346931abc8f5c41b88
-    - name: main project_Frame_23
+    - name: Frame_23
       frameIndex: 23
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: 423ed22d8edfa3140aea79c962e8ed0b
-    - name: main project_Frame_24
+    - name: Frame_24
       frameIndex: 24
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 48
         height: 67
       spriteId: bae69b3e8926b244b85ca84172b161ba
-    - name: main project_Frame_25
+    - name: Frame_25
       frameIndex: 25
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 30
         height: 65
       spriteId: 7805d06b510e13842824cf44e3f41050
-    - name: main project_Frame_26
+    - name: Frame_26
       frameIndex: 26
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 30
         height: 65
       spriteId: 5f0995b0daa21824ab51d0a5d534733d
-    - name: main project_Frame_27
+    - name: Frame_27
       frameIndex: 27
+      additiveSortOrder: 0
       cellRect:
         x: 27
         y: 17
         width: 31
         height: 64
       spriteId: 6a430fcd862b8ba4a870bde9f3a826e7
-    - name: main project_Frame_28
+    - name: Frame_28
       frameIndex: 28
+      additiveSortOrder: 0
       cellRect:
         x: 27
         y: 17
         width: 33
         height: 64
       spriteId: 8076c414aef51bf49a62800aa41715d8
-    - name: main project_Frame_29
+    - name: Frame_29
       frameIndex: 29
+      additiveSortOrder: 0
       cellRect:
         x: 17
         y: 17
         width: 52
         height: 64
       spriteId: c82d029de837e414bac1f761238c96ff
-    - name: main project_Frame_30
+    - name: Frame_30
       frameIndex: 30
+      additiveSortOrder: 0
       cellRect:
         x: 5
         y: 17
         width: 77
         height: 64
       spriteId: f78157f2be83cc545ae56e4813d1e504
-    - name: main project_Frame_31
+    - name: Frame_31
       frameIndex: 31
+      additiveSortOrder: 0
       cellRect:
         x: 17
         y: 17
         width: 52
         height: 64
       spriteId: c3d07bf3530d2e34f9118110b35d7328
-    - name: main project_Frame_32
+    - name: Frame_32
       frameIndex: 32
+      additiveSortOrder: 0
       cellRect:
         x: 27
         y: 17
         width: 33
         height: 64
       spriteId: e7320f092efb05f46a0e03a7ff10dde2
-    - name: main project_Frame_33
+    - name: Frame_33
       frameIndex: 33
+      additiveSortOrder: 0
       cellRect:
         x: 27
         y: 17
         width: 31
         height: 64
       spriteId: f4f952f896203264eb8efa2979efe920
-    - name: main project_Frame_34
+    - name: Frame_34
       frameIndex: 34
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: 389da527c754b76408b35f09a65d036c
-    - name: main project_Frame_35
+    - name: Frame_35
       frameIndex: 35
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: f3767291e13a74f419e7e976af91673b
-    - name: main project_Frame_36
+    - name: Frame_36
       frameIndex: 36
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 48
         height: 67
       spriteId: 90317d48cf07c7b458df12e880e10f85
-    - name: main project_Frame_37
+    - name: Frame_37
       frameIndex: 37
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 73
       spriteId: 9b7f0d61049b04f4c8f579f7223cb1a4
-    - name: main project_Frame_38
+    - name: Frame_38
       frameIndex: 38
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 73
       spriteId: 0fb8e47ce802dec46b2c2446b136c0e9
-    - name: main project_Frame_39
+    - name: Frame_39
       frameIndex: 39
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 55
         height: 69
       spriteId: 37f01af427be57242b3ada55dbdb4ce6
-    - name: main project_Frame_40
+    - name: Frame_40
       frameIndex: 40
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 55
         height: 69
       spriteId: 19b215407f486b9409c954507ce2d3cf
-    - name: main project_Frame_41
+    - name: Frame_41
       frameIndex: 41
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 48
         height: 67
       spriteId: 69814aaf4bb1b8c48b4db5050eead43d
-    - name: main project_Frame_42
+    - name: Frame_42
       frameIndex: 42
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: 4ad652200d50c80468ff0b638de09082
-    - name: main project_Frame_43
+    - name: Frame_43
       frameIndex: 43
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 63
       spriteId: e76a38136981a444298fa92ff03d6191
-    - name: main project_Frame_44
+    - name: Frame_44
       frameIndex: 44
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 63
       spriteId: 9b6e335e07b528a42b59ac43bf846bb4
-    - name: main project_Frame_45
+    - name: Frame_45
       frameIndex: 45
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 60
       spriteId: 26177ad034947934881b98289e737bcf
-    - name: main project_Frame_46
+    - name: Frame_46
       frameIndex: 46
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 32
         height: 54
       spriteId: 4f2a7eeed9b151c4b9e89cbbe49b9f65
-    - name: main project_Frame_47
+    - name: Frame_47
       frameIndex: 47
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 31
         height: 54
       spriteId: 525ad92039474c44f8bb14f5d2d1a814
-    - name: main project_Frame_48
+    - name: Frame_48
       frameIndex: 48
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 21
         height: 54
       spriteId: 36bbbc0ba25ff4946b2d1c5cc988a71f
-    - name: main project_Frame_49
+    - name: Frame_49
       frameIndex: 49
+      additiveSortOrder: 0
       cellRect:
         x: 35
         y: 25
         width: 20
         height: 44
       spriteId: 48c3cd6b8c4142b499a8a9b531eaf69d
-    - name: main project_Frame_50
+    - name: Frame_50
       frameIndex: 50
+      additiveSortOrder: 0
       cellRect:
         x: 36
         y: 25
         width: 22
         height: 39
       spriteId: 097ac1260e6406742b147f059b90a1cd
-    - name: main project_Frame_51
+    - name: Frame_51
       frameIndex: 51
+      additiveSortOrder: 0
       cellRect:
         x: 36
         y: 32
         width: 26
         height: 30
       spriteId: 3a7ab0b16bde094439945f8e60838f75
-    - name: main project_Frame_52
+    - name: Frame_52
       frameIndex: 52
+      additiveSortOrder: 0
       cellRect:
         x: 36
         y: 44
         width: 26
         height: 21
       spriteId: 90f482ae4b7317242b93bd7edfe66583
-    - name: main project_Frame_53
+    - name: Frame_53
       frameIndex: 53
+      additiveSortOrder: 0
       cellRect:
         x: 42
         y: 44
         width: 20
         height: 18
       spriteId: bddbef1cbb1312a4d9968ca6bab0e594
-    - name: main project_Frame_54
+    - name: Frame_54
       frameIndex: 54
+      additiveSortOrder: 0
       cellRect:
         x: 44
         y: 44
         width: 17
         height: 17
       spriteId: 3bb9a3ac522df03429a92dcd442fb7d7
-    - name: main project_Frame_55
+    - name: Frame_55
       frameIndex: 55
+      additiveSortOrder: 0
       cellRect:
         x: 45
         y: 46
         width: 15
         height: 14
       spriteId: 2d124ec4c07e004438a30d13ec1ab126
-    - name: main project_Frame_56
+    - name: Frame_56
       frameIndex: 56
+      additiveSortOrder: 0
       cellRect:
         x: 45
         y: 47
         width: 14
         height: 13
       spriteId: e0ac7b816db51ae47aeab06bd7260b61
-    - name: main project_Frame_57
+    - name: Frame_57
       frameIndex: 57
+      additiveSortOrder: 0
       cellRect:
         x: 45
         y: 47
         width: 14
         height: 13
       spriteId: 02fbc2bfea4f6db46baa7418b44acd7b
-    - name: main project_Frame_58
+    - name: Frame_58
       frameIndex: 58
+      additiveSortOrder: 0
       cellRect:
         x: 45
         y: 47
         width: 14
         height: 13
       spriteId: a835253bef2c335419e534705db1fc65
-    - name: main project_Frame_59
+    - name: Frame_59
       frameIndex: 59
+      additiveSortOrder: 0
       cellRect:
         x: 45
         y: 47
         width: 14
         height: 13
       spriteId: 473cfcbed2e497a468ed81d91b8f5f11
-    - name: main project_Frame_60
+    - name: Frame_60
       frameIndex: 60
+      additiveSortOrder: 0
       cellRect:
         x: 47
         y: 47
@@ -1839,6 +1908,8 @@ ScriptedImporter:
     linkedCells: []
     parentIndex: -1
   platformSettings: []
+  generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
   canvasSize: {x: 100, y: 100}
+  previousTextureSize: {x: 512, y: 512}

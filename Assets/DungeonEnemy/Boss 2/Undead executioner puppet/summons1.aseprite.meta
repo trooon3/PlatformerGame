@@ -8,6 +8,7 @@ ScriptedImporter:
   assetBundleName: 
   assetBundleVariant: 
   script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  importerVersion: 2
   textureImporterSettings:
     alphaSource: 1
     mipMapMode: 0
@@ -77,6 +78,7 @@ ScriptedImporter:
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
     generateAnimationClips: 1
@@ -89,6 +91,7 @@ ScriptedImporter:
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
     generateAnimationClips: 1
@@ -422,126 +425,146 @@ ScriptedImporter:
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
-    guid: -581051523
+    uuid:
+      value0: 1177759153
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 1177759153
     name: summons1
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: summons1_Frame_0
+    - name: Frame_0
       frameIndex: 0
+      additiveSortOrder: 0
       cellRect:
         x: 19
         y: 12
         width: 10
         height: 20
       spriteId: 7741f53d2a645a34c8b2909c5a1c78ba
-    - name: summons1_Frame_1
+    - name: Frame_1
       frameIndex: 1
+      additiveSortOrder: 0
       cellRect:
         x: 19
         y: 12
         width: 10
         height: 20
       spriteId: 7d04036ab23f012409da5a7b1eb9cb21
-    - name: summons1_Frame_2
+    - name: Frame_2
       frameIndex: 2
+      additiveSortOrder: 0
       cellRect:
         x: 19
         y: 12
         width: 10
         height: 20
       spriteId: 2dcffb74760a96e47bd226673977e814
-    - name: summons1_Frame_3
+    - name: Frame_3
       frameIndex: 3
+      additiveSortOrder: 0
       cellRect:
         x: 19
         y: 12
         width: 10
         height: 20
       spriteId: 19bab1229407cb547886a530784a3712
-    - name: summons1_Frame_4
+    - name: Frame_4
       frameIndex: 4
+      additiveSortOrder: 0
       cellRect:
         x: 19
         y: 12
         width: 10
         height: 20
       spriteId: 7fbf8468c7580a1408491cbe0c7a5ddb
-    - name: summons1_Frame_5
+    - name: Frame_5
       frameIndex: 5
+      additiveSortOrder: 0
       cellRect:
         x: 19
         y: 12
         width: 10
         height: 15
       spriteId: 9c9569f70d4447e42a38e84b9952abc8
-    - name: summons1_Frame_6
+    - name: Frame_6
       frameIndex: 6
+      additiveSortOrder: 0
       cellRect:
         x: 19
         y: 12
         width: 10
         height: 15
       spriteId: b61777d9390cdea4ea215c46138d2ea2
-    - name: summons1_Frame_7
+    - name: Frame_7
       frameIndex: 7
+      additiveSortOrder: 0
       cellRect:
         x: 20
         y: 12
         width: 8
         height: 8
       spriteId: aa97174469c3843489bb8188b211a6b7
-    - name: summons1_Frame_8
+    - name: Frame_8
       frameIndex: 8
+      additiveSortOrder: 0
       cellRect:
         x: 20
         y: 12
         width: 8
         height: 8
       spriteId: 6cfcaa554037f2c47b4aa58575225436
-    - name: summons1_Frame_9
+    - name: Frame_9
       frameIndex: 9
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 13
         width: 6
         height: 6
       spriteId: ad47e5895218a0745b73211829cda153
-    - name: summons1_Frame_10
+    - name: Frame_10
       frameIndex: 10
+      additiveSortOrder: 0
       cellRect:
         x: 19
         y: 12
         width: 10
         height: 20
       spriteId: d290cfc3e140cb1429a2a6d0bb8147a8
-    - name: summons1_Frame_11
+    - name: Frame_11
       frameIndex: 11
+      additiveSortOrder: 0
       cellRect:
         x: 19
         y: 14
         width: 8
         height: 18
       spriteId: cfe6c2ce8f84d674099d6a60b54b8604
-    - name: summons1_Frame_12
+    - name: Frame_12
       frameIndex: 12
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 18
         width: 8
         height: 14
       spriteId: 7ce91a5dbee68114696d9843270a2441
-    - name: summons1_Frame_13
+    - name: Frame_13
       frameIndex: 13
+      additiveSortOrder: 0
       cellRect:
         x: 22
         y: 23
         width: 6
         height: 9
       spriteId: 48a27f0d91c7463479ed30b1b6d15e4e
-    - name: summons1_Frame_14
+    - name: Frame_14
       frameIndex: 14
+      additiveSortOrder: 0
       cellRect:
         x: 21
         y: 25
@@ -551,6 +574,8 @@ ScriptedImporter:
     linkedCells: []
     parentIndex: -1
   platformSettings: []
+  generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
   canvasSize: {x: 50, y: 50}
+  previousTextureSize: {x: 64, y: 128}

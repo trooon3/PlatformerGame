@@ -8,6 +8,7 @@ ScriptedImporter:
   assetBundleName: 
   assetBundleVariant: 
   script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  importerVersion: 2
   textureImporterSettings:
     alphaSource: 1
     mipMapMode: 0
@@ -77,6 +78,7 @@ ScriptedImporter:
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
     generateAnimationClips: 1
@@ -89,6 +91,7 @@ ScriptedImporter:
     defaultPivotSpace: 0
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
     spritePadding: 0
     generateModelPrefab: 1
     generateAnimationClips: 1
@@ -1342,494 +1345,560 @@ ScriptedImporter:
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
-    guid: -1322097705
+    uuid:
+      value0: 3620886515
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: -674080781
     name: allanimation
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: allanimation_Frame_0
+    - name: Frame_0
       frameIndex: 0
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: c8a5750e74c600f48ae6902747d8aa9f
-    - name: allanimation_Frame_1
+    - name: Frame_1
       frameIndex: 1
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 60
       spriteId: df3e3659b46c73149b7f33df57a50518
-    - name: allanimation_Frame_2
+    - name: Frame_2
       frameIndex: 2
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 60
       spriteId: 06c3bb079693bfd4aa8b49410e1304e3
-    - name: allanimation_Frame_3
+    - name: Frame_3
       frameIndex: 3
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 22
         width: 45
         height: 57
       spriteId: e97197028d66fbf4295f722fc248356d
-    - name: allanimation_Frame_4
+    - name: Frame_4
       frameIndex: 4
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: 0154eccd0e056b646af415db2ee7ca67
-    - name: allanimation_Frame_5
+    - name: Frame_5
       frameIndex: 5
+      additiveSortOrder: 0
       cellRect:
         x: 30
         y: 19
         width: 31
         height: 66
       spriteId: 7c701d28ae86e9441824a0073fbe1502
-    - name: allanimation_Frame_6
+    - name: Frame_6
       frameIndex: 6
+      additiveSortOrder: 0
       cellRect:
         x: 30
         y: 17
         width: 66
         height: 71
       spriteId: 9c6d07c4082dda847a8607e9c0e8ad16
-    - name: allanimation_Frame_7
+    - name: Frame_7
       frameIndex: 7
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 59
         height: 54
       spriteId: 7a4d68e354c14b148859e74d57829f0f
-    - name: allanimation_Frame_8
+    - name: Frame_8
       frameIndex: 8
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 54
       spriteId: eea844ad5d2289c4c9769fdae43aacdb
-    - name: allanimation_Frame_9
+    - name: Frame_9
       frameIndex: 9
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 48
         height: 67
       spriteId: 461ebe4a0c56ff14dac1dd6bcb7c778e
-    - name: allanimation_Frame_10
+    - name: Frame_10
       frameIndex: 10
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 39
         height: 65
       spriteId: 0418a139cc0f52d418e121fd87b440cf
-    - name: allanimation_Frame_11
+    - name: Frame_11
       frameIndex: 11
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 30
         height: 65
       spriteId: ccb9875200a6edb46b7445e96c19be9b
-    - name: allanimation_Frame_12
+    - name: Frame_12
       frameIndex: 12
+      additiveSortOrder: 0
       cellRect:
         x: 27
         y: 17
         width: 31
         height: 64
       spriteId: fd6e8e51ff12549439bb47358c99eb48
-    - name: allanimation_Frame_13
+    - name: Frame_13
       frameIndex: 13
+      additiveSortOrder: 0
       cellRect:
         x: 18
         y: 17
         width: 76
         height: 55
       spriteId: ed9040507b6dfe442853c76960f57d01
-    - name: allanimation_Frame_14
+    - name: Frame_14
       frameIndex: 14
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 60
         height: 55
       spriteId: a811effbb65cf774f8edebb21fba279e
-    - name: allanimation_Frame_15
+    - name: Frame_15
       frameIndex: 15
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 59
         height: 55
       spriteId: 337a9bc64adfa034ea7d75ed670fa081
-    - name: allanimation_Frame_16
+    - name: Frame_16
       frameIndex: 16
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: d9f26847dafc20a4cbc840c3d2fb4e02
-    - name: allanimation_Frame_17
+    - name: Frame_17
       frameIndex: 17
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: ca1d1a232e5f9a144bab88cda4a485b7
-    - name: allanimation_Frame_18
+    - name: Frame_18
       frameIndex: 18
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 61
       spriteId: 387dde6f1b6127142b33f6343124a429
-    - name: allanimation_Frame_19
+    - name: Frame_19
       frameIndex: 19
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 61
       spriteId: 3d90fe48c6eda6c4082ce88a7a3d16ac
-    - name: allanimation_Frame_20
+    - name: Frame_20
       frameIndex: 20
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 60
       spriteId: 8ef315036a8a0764bbb8a18d19e066ca
-    - name: allanimation_Frame_21
+    - name: Frame_21
       frameIndex: 21
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 19
         width: 45
         height: 60
       spriteId: 8fb075d05bf63904b881fd91c8ccdcea
-    - name: allanimation_Frame_22
+    - name: Frame_22
       frameIndex: 22
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 63
       spriteId: 61ddfb270add87b4aa7e10d24db7d82a
-    - name: allanimation_Frame_23
+    - name: Frame_23
       frameIndex: 23
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: 8824c3c304f392d44bace1c8632fa8a2
-    - name: allanimation_Frame_24
+    - name: Frame_24
       frameIndex: 24
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 48
         height: 67
       spriteId: 8cbdc3188f5a4f24a846f007bee2d776
-    - name: allanimation_Frame_25
+    - name: Frame_25
       frameIndex: 25
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 30
         height: 65
       spriteId: 9e21dcf5f7bcbb34381a89b8e4ff4b13
-    - name: allanimation_Frame_26
+    - name: Frame_26
       frameIndex: 26
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 30
         height: 65
       spriteId: dd37c2ca5c68d1f4ca53c30879b9fd03
-    - name: allanimation_Frame_27
+    - name: Frame_27
       frameIndex: 27
+      additiveSortOrder: 0
       cellRect:
         x: 27
         y: 17
         width: 31
         height: 64
       spriteId: 2a3b702e582845b49b4c2e082fc2ea0a
-    - name: allanimation_Frame_28
+    - name: Frame_28
       frameIndex: 28
+      additiveSortOrder: 0
       cellRect:
         x: 27
         y: 17
         width: 33
         height: 64
       spriteId: 4f41f8c56faac964e9bf38fde41a86ed
-    - name: allanimation_Frame_29
+    - name: Frame_29
       frameIndex: 29
+      additiveSortOrder: 0
       cellRect:
         x: 17
         y: 17
         width: 52
         height: 64
       spriteId: 3c8898792f0148f418f2189e72a490c5
-    - name: allanimation_Frame_30
+    - name: Frame_30
       frameIndex: 30
+      additiveSortOrder: 0
       cellRect:
         x: 5
         y: 17
         width: 77
         height: 64
       spriteId: b15bf808399d5494c933d55f85fcc25a
-    - name: allanimation_Frame_31
+    - name: Frame_31
       frameIndex: 31
+      additiveSortOrder: 0
       cellRect:
         x: 17
         y: 17
         width: 52
         height: 64
       spriteId: 6381e7ecf4aeb114388daa71e7e97ae6
-    - name: allanimation_Frame_32
+    - name: Frame_32
       frameIndex: 32
+      additiveSortOrder: 0
       cellRect:
         x: 27
         y: 17
         width: 33
         height: 64
       spriteId: dd54100a909241e448dfcae6b6e00b98
-    - name: allanimation_Frame_33
+    - name: Frame_33
       frameIndex: 33
+      additiveSortOrder: 0
       cellRect:
         x: 27
         y: 17
         width: 31
         height: 64
       spriteId: c8457ca3629e77b48bdd4437af5c4e43
-    - name: allanimation_Frame_34
+    - name: Frame_34
       frameIndex: 34
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: f51838900124ba1429dde6f177feb2d3
-    - name: allanimation_Frame_35
+    - name: Frame_35
       frameIndex: 35
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: a628ed00e5d8c7b4e9e3a16ec8313e56
-    - name: allanimation_Frame_36
+    - name: Frame_36
       frameIndex: 36
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 48
         height: 67
       spriteId: c676ae98c03b9d844acea574c4106ae9
-    - name: allanimation_Frame_37
+    - name: Frame_37
       frameIndex: 37
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 73
       spriteId: 075cbd9e962a3e047a30d65f52495573
-    - name: allanimation_Frame_38
+    - name: Frame_38
       frameIndex: 38
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 73
       spriteId: b6be0957dfe0cda4e9c3f791019f2610
-    - name: allanimation_Frame_39
+    - name: Frame_39
       frameIndex: 39
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 55
         height: 69
       spriteId: 2b04b8e9ebde27e4d95f2a153e1ee724
-    - name: allanimation_Frame_40
+    - name: Frame_40
       frameIndex: 40
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 55
         height: 69
       spriteId: dc849ebe481955e458a43b2b17c5f3f9
-    - name: allanimation_Frame_41
+    - name: Frame_41
       frameIndex: 41
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 48
         height: 67
       spriteId: 75d1f7de970e4e64880a06aafe5fbadd
-    - name: allanimation_Frame_42
+    - name: Frame_42
       frameIndex: 42
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 45
         height: 62
       spriteId: 9de974d14755b5b4795c551f4321660e
-    - name: allanimation_Frame_43
+    - name: Frame_43
       frameIndex: 43
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 63
       spriteId: 1d398802891bb8c49a3b5728d5e8f348
-    - name: allanimation_Frame_44
+    - name: Frame_44
       frameIndex: 44
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 63
       spriteId: 7cfe0a26157e8d248af1aed178520682
-    - name: allanimation_Frame_45
+    - name: Frame_45
       frameIndex: 45
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 53
         height: 60
       spriteId: 678e979cbfb83594883b6414bb66d005
-    - name: allanimation_Frame_46
+    - name: Frame_46
       frameIndex: 46
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 32
         height: 54
       spriteId: 611159bdc3ffa28498ebe72f5c357734
-    - name: allanimation_Frame_47
+    - name: Frame_47
       frameIndex: 47
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 31
         height: 54
       spriteId: 5e7385751449c264f8ec8c04a52f90cc
-    - name: allanimation_Frame_48
+    - name: Frame_48
       frameIndex: 48
+      additiveSortOrder: 0
       cellRect:
         x: 34
         y: 17
         width: 21
         height: 54
       spriteId: d08056eb97826d84b83d1f3ab6f267e3
-    - name: allanimation_Frame_49
+    - name: Frame_49
       frameIndex: 49
+      additiveSortOrder: 0
       cellRect:
         x: 35
         y: 25
         width: 20
         height: 44
       spriteId: 49791401a1ef0864aa5a6516b634ef4d
-    - name: allanimation_Frame_50
+    - name: Frame_50
       frameIndex: 50
+      additiveSortOrder: 0
       cellRect:
         x: 36
         y: 25
         width: 22
         height: 39
       spriteId: 992803ded1e970648afc53084358f720
-    - name: allanimation_Frame_51
+    - name: Frame_51
       frameIndex: 51
+      additiveSortOrder: 0
       cellRect:
         x: 36
         y: 32
         width: 26
         height: 30
       spriteId: 7ae9dafab1fda594c8eb17391dc4b814
-    - name: allanimation_Frame_52
+    - name: Frame_52
       frameIndex: 52
+      additiveSortOrder: 0
       cellRect:
         x: 36
         y: 44
         width: 26
         height: 21
       spriteId: e7f860f9f5039164a97a66cbd3605a6e
-    - name: allanimation_Frame_53
+    - name: Frame_53
       frameIndex: 53
+      additiveSortOrder: 0
       cellRect:
         x: 42
         y: 44
         width: 20
         height: 18
       spriteId: 68dc5ada9e85c4544b01c92544a4e54d
-    - name: allanimation_Frame_54
+    - name: Frame_54
       frameIndex: 54
+      additiveSortOrder: 0
       cellRect:
         x: 44
         y: 44
         width: 17
         height: 17
       spriteId: c0a8bc7639e89cb47882360dcde46bc0
-    - name: allanimation_Frame_55
+    - name: Frame_55
       frameIndex: 55
+      additiveSortOrder: 0
       cellRect:
         x: 45
         y: 46
         width: 15
         height: 14
       spriteId: a017ec2e685be3c48bb66a7482cad3fb
-    - name: allanimation_Frame_56
+    - name: Frame_56
       frameIndex: 56
+      additiveSortOrder: 0
       cellRect:
         x: 45
         y: 47
         width: 14
         height: 13
       spriteId: 32b5c6fa6ad29b345b2378a0ff02b67e
-    - name: allanimation_Frame_57
+    - name: Frame_57
       frameIndex: 57
+      additiveSortOrder: 0
       cellRect:
         x: 45
         y: 47
         width: 14
         height: 13
       spriteId: 51d29cae0f015f04aac3b44a1c25ba31
-    - name: allanimation_Frame_58
+    - name: Frame_58
       frameIndex: 58
+      additiveSortOrder: 0
       cellRect:
         x: 45
         y: 47
         width: 14
         height: 13
       spriteId: e60d54b6e849945418223c2208c04548
-    - name: allanimation_Frame_59
+    - name: Frame_59
       frameIndex: 59
+      additiveSortOrder: 0
       cellRect:
         x: 45
         y: 47
         width: 14
         height: 13
       spriteId: acd87236cca31f245b8ab4caeea9cb82
-    - name: allanimation_Frame_60
+    - name: Frame_60
       frameIndex: 60
+      additiveSortOrder: 0
       cellRect:
         x: 47
         y: 47
@@ -1839,6 +1908,8 @@ ScriptedImporter:
     linkedCells: []
     parentIndex: -1
   platformSettings: []
+  generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
   canvasSize: {x: 100, y: 100}
+  previousTextureSize: {x: 512, y: 512}
