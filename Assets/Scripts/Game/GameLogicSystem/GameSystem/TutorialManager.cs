@@ -1,14 +1,17 @@
+
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class TutorialManager : MonoBehaviour
     {
-        private static bool _isTutorialShown = false;
-        private const float PausedTimeScale = 0f;
-        private const float NormalTimeScale = 1f;
+
+        private static bool _isTutorialShown;
+
         private readonly GamePauseScope _pause = new GamePauseScope();
-        [SerializeField] private GameObject _tutorialPanel;
+
+        [SerializeField]
+        private GameObject _tutorialPanel;
 
         public static void ResetTutorial()
         {
@@ -22,66 +25,45 @@ namespace Foxberry
                 _tutorialPanel.SetActive(false);
             }
 
-            ResumeGame();
+            _pause.Dispose();
             _isTutorialShown = true;
         }
 
-        private bool TryCloseTutorial()
-        {
-            if (_tutorialPanel == null || !_tutorialPanel.activeInHierarchy || !Input.anyKeyDown)
-            {
-                return false;
-            }
-
-            CloseTutorial();
-            return true;
-        }
-
-        private void OnDisable() => _pause.Dispose();
-
         private void Start()
         {
-            InitializeTutorial();
-        }
-
-        private void Update()
-        {
-            TryCloseTutorial();
-        }
-
-        private void InitializeTutorial()
-        {
-            if (!_isTutorialShown)
+            if (_isTutorialShown)
             {
-                ShowTutorial();
-            }
-            else
-            {
-                ResumeGame();
                 if (_tutorialPanel != null)
                 {
                     _tutorialPanel.SetActive(false);
                 }
-            }
-        }
 
-        private void ShowTutorial()
-        {
+                _pause.Dispose();
+                return;
+            }
+
             if (_tutorialPanel == null)
             {
                 return;
             }
 
             _tutorialPanel.SetActive(true);
-            PauseGame();
-        }
-
-        private void PauseGame()
-        {
             _pause.Pause();
         }
 
-        private void ResumeGame()
+        private void Update()
+        {
+            if (_tutorialPanel == null ||
+                !_tutorialPanel.activeInHierarchy ||
+                !Input.anyKeyDown)
+            {
+                return;
+            }
+
+            CloseTutorial();
+        }
+
+        private void OnDisable()
         {
             _pause.Dispose();
         }

@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class VictorySequencePlayer : IDisposable
     {

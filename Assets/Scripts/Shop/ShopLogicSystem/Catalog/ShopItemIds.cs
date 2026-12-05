@@ -1,4 +1,4 @@
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     public static class ShopItemIds
     {

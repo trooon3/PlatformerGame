@@ -4,7 +4,7 @@ using Player;
 using UnityEngine;
 using YG;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class LevelStatsTracker : MonoBehaviour
     {

@@ -1,7 +1,7 @@
 using GameLogic;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     internal static class CoinRestPhysics
     {

@@ -1,7 +1,7 @@
 using AudioSystem;
 using Cainos.LucidEditor;
 using DoorControl;
-using Foxberry;
+using Controller;
 using GameLogic;
 using Player.Input;
 using UnityEngine;

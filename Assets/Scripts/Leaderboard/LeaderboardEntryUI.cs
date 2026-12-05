@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public class LeaderboardEntryUI : MonoBehaviour
     {

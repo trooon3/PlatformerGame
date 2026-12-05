@@ -1,6 +1,6 @@
 using GeneralLogicEnemies;
 
-namespace Foxberry
+namespace Controller
 {
     public interface IOnePunchManSystem
     {

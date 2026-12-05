@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class HealthHeartSystem : MonoBehaviour

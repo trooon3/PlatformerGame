@@ -3,7 +3,7 @@ using Player;
 using Player.Abilities;
 using UnityEngine;
 
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     [System.Serializable]
     public sealed class ShopItemData : IShopItem

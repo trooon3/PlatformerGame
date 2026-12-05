@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class MiniMapLocationSelector
     {

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class MiniMapController : MonoBehaviour
     {

@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using DoorControl;
-using Foxberry;
-using Foxberry.Shop;
+using Controller;
+using Controller.Shop;
 using GeneralLogicEnemies;
 using Player;
 using Player.Abilities;

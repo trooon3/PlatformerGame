@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Foxberry
+namespace Controller
 {
     internal sealed class MenuSceneLoading
     {

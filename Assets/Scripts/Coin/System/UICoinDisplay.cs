@@ -1,8 +1,8 @@
-using Foxberry.Shop;
+using ControllerShop;
 using GameLogic;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class UICoinDisplay : MonoBehaviour
     {

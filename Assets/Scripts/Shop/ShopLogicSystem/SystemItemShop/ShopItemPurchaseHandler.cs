@@ -3,7 +3,7 @@ using Player;
 using Player.Abilities;
 using UnityEngine;
 
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     public sealed class ShopItemPurchaseHandler
     {

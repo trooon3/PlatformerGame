@@ -5,7 +5,7 @@ using Player.Input;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     public sealed class ShopManager : MonoBehaviour
     {

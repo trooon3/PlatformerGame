@@ -2,7 +2,7 @@ using UnityEngine;
 using YG;
 using YG.Utils.LB;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class LeaderboardsMenu : MonoBehaviour
     {

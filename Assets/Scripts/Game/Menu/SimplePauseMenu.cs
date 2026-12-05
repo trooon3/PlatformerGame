@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using YG;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class SimplePauseMenu : MonoBehaviour
     {

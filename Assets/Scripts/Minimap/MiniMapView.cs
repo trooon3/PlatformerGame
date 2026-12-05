@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class MiniMapView
     {

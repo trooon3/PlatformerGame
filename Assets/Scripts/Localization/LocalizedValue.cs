@@ -1,6 +1,6 @@
 using GameLogic;
 
-namespace Foxberry
+namespace Controller
 {
     internal static class LocalizedValue
     {

@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class ObjectiveDisplay : MonoBehaviour
     {

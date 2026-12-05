@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class MainMenu : MonoBehaviour
     {

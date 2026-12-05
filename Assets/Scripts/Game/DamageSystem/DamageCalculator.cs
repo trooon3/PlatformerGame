@@ -1,7 +1,7 @@
 using Player.Abilities;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class DamageCalculator
     {

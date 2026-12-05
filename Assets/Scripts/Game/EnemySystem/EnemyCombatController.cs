@@ -6,7 +6,7 @@ using Player;
 using Shared.Damage;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     [RequireComponent(typeof(Animator))]
     public sealed class EnemyCombatController : Entity, IDamageable
@@ -19,7 +19,6 @@ namespace Foxberry
         private const float HitAnimationDuration = 0.5f;
         private const string AnimationStateParameterName = "state";
         private const string PlayerLayerName = "Player";
-        private const float BoxRotationAngle = 0f;
         private const float MovementThreshold = 0.01f;
         private const float DirectionThreshold = 0f;
         private const float MaxDetectionRadiusMultiplier = 1.5f;
@@ -56,7 +55,6 @@ namespace Foxberry
         private float _lastAttackTime;
         private Vector2 _lastPosition;
         private bool _isMoving;
-        private Coroutine _attackCoroutine;
         private Vector2 _facingDirection = Vector2.right;
         private bool _isHurt;
         private bool _isPlayerInRange;
@@ -206,7 +204,7 @@ namespace Foxberry
             : Random.Range(0,
             RegularAttackAnimationCount);
             SetAnimationState((EnemyAnimationState)animationIndex);
-            _attackCoroutine = StartCoroutine(AttackRoutine(useStrongAttack));
+            StartCoroutine(AttackRoutine(useStrongAttack));
         }
 
         private IEnumerator AttackRoutine(bool useStrongAttack)

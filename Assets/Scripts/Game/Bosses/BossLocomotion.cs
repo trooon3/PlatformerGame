@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     internal sealed class BossLocomotion
     {

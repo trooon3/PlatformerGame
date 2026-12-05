@@ -1,7 +1,7 @@
 using System;
 using GameLogic;
 
-namespace Foxberry
+namespace Controller
 {
     public interface IPersistentWallet
     {

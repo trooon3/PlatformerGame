@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using GameLogic;
 using UnityEngine;
 
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     public sealed class ShopNavigationController
     {

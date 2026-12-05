@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using GameLogic;
 
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     public sealed class ShopCatalog
     {

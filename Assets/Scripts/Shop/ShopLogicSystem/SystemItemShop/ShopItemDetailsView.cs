@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     internal sealed class ShopItemDetailsView
     {

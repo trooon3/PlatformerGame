@@ -3,7 +3,7 @@ using AudioSystem;
 using UnityEngine;
 using UnityEngine.Video;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class BossIntroSequence : IDisposable
     {

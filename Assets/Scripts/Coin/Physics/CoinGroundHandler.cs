@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class CoinGroundHandler : MonoBehaviour
     {

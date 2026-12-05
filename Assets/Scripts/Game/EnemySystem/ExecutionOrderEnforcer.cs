@@ -2,7 +2,7 @@ using GameLogic;
 using GeneralLogicEnemies;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class ExecutionOrderEnforcer : MonoBehaviour
     {

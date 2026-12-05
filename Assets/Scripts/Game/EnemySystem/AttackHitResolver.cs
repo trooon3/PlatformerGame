@@ -1,7 +1,7 @@
 using Shared.Damage;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     internal static class AttackHitResolver
     {

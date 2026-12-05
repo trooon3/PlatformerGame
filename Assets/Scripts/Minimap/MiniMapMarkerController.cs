@@ -4,7 +4,7 @@ using NPC;
 using Player;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class MiniMapMarkerController
     {

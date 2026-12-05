@@ -1,4 +1,4 @@
-namespace Foxberry
+namespace Controller
 {
     public interface IPassiveArmorRegeneration
     {

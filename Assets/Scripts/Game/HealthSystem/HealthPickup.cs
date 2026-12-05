@@ -4,7 +4,7 @@ using GameLogic;
 using Player;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class HealthPickup : MonoBehaviour
     {

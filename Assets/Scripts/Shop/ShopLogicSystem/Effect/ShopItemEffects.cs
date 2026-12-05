@@ -3,7 +3,7 @@ using Player;
 using Player.Abilities;
 using UnityEngine;
 
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     internal sealed class ShopItemEffects
     {

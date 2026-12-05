@@ -1,7 +1,7 @@
 using GeneralLogicEnemies;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class BossHealthBar : MonoBehaviour
     {

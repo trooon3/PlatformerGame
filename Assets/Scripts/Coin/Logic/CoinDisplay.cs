@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Foxberry.Shop
+namespace ControllerShop
 {
     [System.Serializable]
     public sealed class CoinDisplay

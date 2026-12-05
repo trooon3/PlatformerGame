@@ -1,9 +1,9 @@
-using Foxberry.Shop;
+using Controller.Shop;
 using Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class MiniMapAccessPolicy
     {

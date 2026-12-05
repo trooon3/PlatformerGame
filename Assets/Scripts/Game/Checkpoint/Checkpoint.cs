@@ -2,7 +2,7 @@ using GameLogic;
 using TMPro;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class Checkpoint : MonoBehaviour
     {

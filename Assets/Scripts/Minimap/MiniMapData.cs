@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     [System.Serializable]
     public sealed class MiniMapData

@@ -2,7 +2,7 @@ using System.Collections;
 using GameLogic;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class CoinSystemInitializer : MonoBehaviour
     {

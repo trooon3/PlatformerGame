@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     internal sealed class GamePauseScope : IDisposable
     {

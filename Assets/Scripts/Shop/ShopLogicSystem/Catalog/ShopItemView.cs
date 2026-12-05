@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     public sealed class ShopItemView : MonoBehaviour, IPointerClickHandler
     {

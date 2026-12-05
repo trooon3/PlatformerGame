@@ -2,7 +2,7 @@ using Player.Abilities;
 using TMPro;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class DamageBonusService
     {

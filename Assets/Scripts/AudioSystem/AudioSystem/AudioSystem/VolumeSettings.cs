@@ -3,7 +3,7 @@ using AudioSystem;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class VolumeSettings : MonoBehaviour
     {

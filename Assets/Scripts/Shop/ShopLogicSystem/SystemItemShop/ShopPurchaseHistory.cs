@@ -2,7 +2,7 @@ using GameLogic;
 using Player.Abilities;
 using UnityEngine;
 
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     public sealed class ShopPurchaseHistory : MonoBehaviour
     {

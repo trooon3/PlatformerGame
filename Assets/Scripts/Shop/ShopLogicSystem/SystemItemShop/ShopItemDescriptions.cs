@@ -1,6 +1,6 @@
 using GameLogic;
 
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     public static class ShopItemDescriptions
     {

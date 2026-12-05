@@ -2,7 +2,7 @@ using GameLogic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Foxberry.Shop
+namespace Controller.Shop
 {
     public sealed class ShopMobileAdapter : MonoBehaviour
     {

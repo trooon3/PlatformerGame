@@ -2,7 +2,7 @@ using System.Collections;
 using DoorControl;
 using UnityEngine;
 
-namespace Foxberry
+namespace Controller
 {
     public sealed class SimpleKey : MonoBehaviour
     {
