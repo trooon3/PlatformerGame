@@ -53,8 +53,7 @@ namespace Foxberry
 
         public bool MustClose(bool cutscenePlaying, bool hasPlayer)
         {
-            if (cutscenePlaying || !hasPlayer || SceneManager.GetActiveScene().name == MainMenuSceneName || PauseMenuController.IsGamePaused || Mathf.Approximately(Time.timeScale,
-                 0f))
+            if (cutscenePlaying || !hasPlayer || SceneManager.GetActiveScene().name == MainMenuSceneName || PauseMenuController.IsGamePaused || Mathf.Approximately(Time.timeScale,0f))
             {
                 return true;
             }

@@ -324,7 +324,9 @@ namespace DoorControl
                 _audioController.PlayOneShot(sound);
             }
             else
+            {
                 AudioSource.PlayClipAtPoint(sound, transform.position);
+            }
         }
 
         private bool ShouldPlaySound() => _checkPlayerDistance == false || IsPlayerInRange();

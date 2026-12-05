@@ -103,9 +103,9 @@ namespace Foxberry
         private Rect CalculateHealthBarRect(Vector2 screenPosition)
         {
             return new Rect(screenPosition.x - (HealthBarWidth / 2f),
-                 screenPosition.y - (HealthBarHeight / 2f),
-                 HealthBarWidth,
-                 HealthBarHeight);
+            screenPosition.y - (HealthBarHeight / 2f),
+            HealthBarWidth,
+            HealthBarHeight);
         }
 
         private float CalculateHealthPercentage(int currentHealth)
@@ -131,28 +131,31 @@ namespace Foxberry
 
             float fillWidth = (healthBarRect.width - (HealthBarPadding * 2f)) * healthPercentage;
             Rect fillRect = new Rect(healthBarRect.x + HealthBarPadding,
-                 healthBarRect.y + HealthBarPadding,
-                 fillWidth,
-                 healthBarRect.height - (HealthBarPadding * 2f));
+            healthBarRect.y + HealthBarPadding,
+            fillWidth,
+            healthBarRect.height - (HealthBarPadding * 2f));
             DrawRectangle(fillRect, Color.red);
         }
 
         private void DrawHealthBarBorder(Rect healthBarRect)
         {
             DrawRectangle(new Rect(healthBarRect.x, healthBarRect.y, healthBarRect.width, HealthBarBorderThickness),
-                 Color.white);
+            Color.white);
+
             DrawRectangle(new Rect(healthBarRect.x,
-                 healthBarRect.y + healthBarRect.height - HealthBarBorderThickness,
-                 healthBarRect.width,
-                 HealthBarBorderThickness),
-                 Color.white);
+            healthBarRect.y + healthBarRect.height - HealthBarBorderThickness,
+            healthBarRect.width,
+            HealthBarBorderThickness),
+            Color.white);
+
             DrawRectangle(new Rect(healthBarRect.x, healthBarRect.y, HealthBarBorderThickness, healthBarRect.height),
-                 Color.white);
+            Color.white);
+
             DrawRectangle(new Rect(healthBarRect.x + healthBarRect.width - HealthBarBorderThickness,
-                 healthBarRect.y,
-                 HealthBarBorderThickness,
-                 healthBarRect.height),
-                 Color.white);
+            healthBarRect.y,
+            HealthBarBorderThickness,
+            healthBarRect.height),
+            Color.white);
         }
 
         private void DrawHealthText(Rect healthBarRect, int currentHealth)

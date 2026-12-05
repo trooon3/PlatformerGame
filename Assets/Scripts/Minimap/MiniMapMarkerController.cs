@@ -22,16 +22,16 @@ namespace Foxberry
         private KeyCollection _keyCollection;
 
         public MiniMapMarkerController(GameObject panel,
-             RectTransform playerMarker,
-             Transform player,
-             List<Merchant> shops,
-             List<RectTransform> keyMarkers,
-             List<RectTransform> collectedMarkers,
-             List<Transform> keyAnchors,
-             List<Checkpoint> checkpoints,
-             List<RectTransform> checkpointMarkers,
-             GameObject checkpointPrefab,
-             MiniMapProjection projection)
+        RectTransform playerMarker,
+        Transform player,
+        List<Merchant> shops,
+        List<RectTransform> keyMarkers,
+        List<RectTransform> collectedMarkers,
+        List<Transform> keyAnchors,
+        List<Checkpoint> checkpoints,
+        List<RectTransform> checkpointMarkers,
+        GameObject checkpointPrefab,
+        MiniMapProjection projection)
         {
             _miniMapPanel = panel;
             _playerMarker = playerMarker;

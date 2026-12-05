@@ -90,8 +90,8 @@ namespace GeneralLogicEnemies
         private void SpawnCoin()
         {
             Vector3 spawnPosition = transform.position + new Vector3(Random.Range(-_dropRadius, _dropRadius),
-                 SpawnVerticalOffset,
-                 0f);
+            SpawnVerticalOffset,
+            0f);
             GameObject coin = Instantiate(_coinPrefab, spawnPosition, Quaternion.identity);
             if (coin == null)
             {

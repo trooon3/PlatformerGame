@@ -17,6 +17,7 @@ namespace GameLogic
             {
                 throw new System.ArgumentNullException(nameof(progress));
             }
+
             float music = PlayerPrefs.GetFloat("MusicVolume", 0.8f);
             float sfx = PlayerPrefs.GetFloat("SFXVolume", 0.8f);
             int savedLanguage = PlayerPrefs.GetInt("GameLanguage", 0);

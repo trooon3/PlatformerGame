@@ -30,9 +30,7 @@ namespace GameLogic
         public void SetChestOpened(string chestId, bool isOpened)
         {
             TrackChestId(chestId);
-            _preferences.SetInt(GetChestOpenedKey(chestId), isOpened
-                ? TrueValue
-                : FalseValue);
+            _preferences.SetInt(GetChestOpenedKey(chestId), isOpened ? TrueValue : FalseValue);
             _preferences.Save();
         }
 
@@ -45,9 +43,7 @@ namespace GameLogic
         public void SetKeySpawned(string chestId, bool isSpawned)
         {
             TrackChestId(chestId);
-            _preferences.SetInt(GetKeySpawnedKey(chestId), isSpawned
-                ? TrueValue
-                : FalseValue);
+            _preferences.SetInt(GetKeySpawnedKey(chestId), isSpawned ? TrueValue : FalseValue);
             _preferences.Save();
         }
 
@@ -81,6 +77,20 @@ namespace GameLogic
             _preferences.DeleteKey(GetKeyColorKey(color));
             _preferences.Save();
         }
+        private static string GetChestOpenedKey(string chestId)
+        {
+            return $"{ChestOpenedPrefix}{chestId}{ChestOpenedSuffix}";
+        }
+
+        private static string GetKeySpawnedKey(string chestId)
+        {
+            return $"{ChestOpenedPrefix}{chestId}{KeySpawnedSuffix}";
+        }
+
+        private static string GetKeyColorKey(KeyColor color)
+        {
+            return $"{KeyPrefix}{color}";
+        }
 
         private void TrackChestId(string chestId)
         {
@@ -99,21 +109,6 @@ namespace GameLogic
             string separator = string.IsNullOrEmpty(currentIds) ? string.Empty : ChestIdsDelimiter.ToString();
             _preferences.SetString(ChestIdsKey, $"{currentIds}{separator}{chestId}");
             _preferences.Save();
-        }
-
-        private static string GetChestOpenedKey(string chestId)
-        {
-            return $"{ChestOpenedPrefix}{chestId}{ChestOpenedSuffix}";
-        }
-
-        private static string GetKeySpawnedKey(string chestId)
-        {
-            return $"{ChestOpenedPrefix}{chestId}{KeySpawnedSuffix}";
-        }
-
-        private static string GetKeyColorKey(KeyColor color)
-        {
-            return $"{KeyPrefix}{color}";
         }
 
         private void ClearAllKeyData()

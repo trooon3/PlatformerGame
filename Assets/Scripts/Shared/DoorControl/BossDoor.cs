@@ -18,28 +18,16 @@ namespace DoorControl
         private const KeyCode InteractionKey = KeyCode.F;
         private const float MessageDisplayDistance = 3f;
         private const float PausedTimeScaleThreshold = 0.01f;
-        [SerializeField]
-        private string[] _bossIds =
-        {
-            "226",
-            "227",
-            "228",
-            "229"
-        };
-        [SerializeField]
-        private GameObject _interactionMessagePrefab;
-        [SerializeField]
-        private GameObject _temporaryMessagePrefab;
-        [SerializeField]
-        private int _messageSortingOrder = -1;
-        [SerializeField]
-        private GameObject[] _blockingUIObjects;
-        [SerializeField]
-        private VideoPlayer _victoryVideoPlayer;
-        [SerializeField]
-        private GameObject _videoPanel;
-        [SerializeField]
-        private string _videoFileName = "Victory.mp4";
+
+        [SerializeField] private string[] _bossIds ={"226","227","228","229" };
+        [SerializeField] private GameObject _interactionMessagePrefab;
+        [SerializeField] private GameObject _temporaryMessagePrefab;
+        [SerializeField] private int _messageSortingOrder = -1;
+        [SerializeField] private GameObject[] _blockingUIObjects;
+        [SerializeField] private VideoPlayer _victoryVideoPlayer;
+        [SerializeField] private GameObject _videoPanel;
+        [SerializeField] private string _videoFileName = "Victory.mp4";
+
         private BossDoorMessageView _messages;
         private Transform _playerTransform;
         private AudioController _audioController;
@@ -63,18 +51,22 @@ namespace DoorControl
         private void Start()
         {
             InitializeReferences();
+
             _victory = new VictorySequencePlayer(this,
-                 _victoryVideoPlayer,
-                 _videoPanel,
-                 _videoFileName,
-                 _audioController,
-                 DisableDoorVisualsAndColliders);
+            _victoryVideoPlayer,
+            _videoPanel,
+            _videoFileName,
+            _audioController,
+            DisableDoorVisualsAndColliders);
+
             _messages = new BossDoorMessageView(this,
-                 _interactionMessagePrefab,
-                 _temporaryMessagePrefab,
-                 _messageSortingOrder,
-                 IsMenuOrPauseActive);
+            _interactionMessagePrefab,
+            _temporaryMessagePrefab,
+            _messageSortingOrder,
+            IsMenuOrPauseActive);
+
             _messages.Initialize();
+
             if (_videoPanel != null)
             {
                 _videoPanel.SetActive(false);
@@ -99,6 +91,7 @@ namespace DoorControl
             }
 
             _messages?.RefreshVisibility();
+
             if (_playerTransform == null || _isOpened || IsMenuOrPauseActive())
             {
                 return;
@@ -146,7 +139,8 @@ namespace DoorControl
             {
                 _hasShownAllBossesDefeatedMessage = true;
                 _messages?.ShowTemporaryMessage(BossDoorText.GetAllBossesDefeatedMessage(),
-                     AllBossesDefeatedMessageDuration);
+                AllBossesDefeatedMessageDuration);
+
                 if (_isPlayerNear)
                 {
                     ShowBossStatus();
@@ -162,6 +156,7 @@ namespace DoorControl
             }
 
             HashSet<string> killedEnemies = EnemyRegistry.Instance.GetKilledEnemies();
+
             foreach (string bossId in _bossIds)
             {
                 if (killedEnemies.Contains(bossId) == false)
@@ -178,6 +173,7 @@ namespace DoorControl
             GameObject playerObject = Hero.Instance != null
                 ? Hero.Instance.gameObject
                 : GameObject.FindGameObjectWithTag(PlayerTag);
+
             if (playerObject != null)
             {
                 _playerTransform = playerObject.transform;
@@ -193,6 +189,7 @@ namespace DoorControl
             float distanceToPlayer = Vector2.Distance(transform.position, _playerTransform.position);
             bool wasPlayerNear = _isPlayerNear;
             _isPlayerNear = distanceToPlayer <= MessageDisplayDistance;
+
             if (_isPlayerNear && wasPlayerNear == false)
             {
                 ShowBossStatus();
@@ -226,6 +223,7 @@ namespace DoorControl
         private void OpenDoorIfPossible()
         {
             int aliveBossCount = CountAliveBosses();
+
             if (aliveBossCount == 0)
             {
                 OpenDoor();

@@ -29,34 +29,34 @@ namespace Player.Input
         }
 
         public bool IsJumpPressed => IsGameplayInputBlocked() == false && IsAnyButtonPressed(_joystickInput?.IsJumpPressed,
-             _keyboardInput?.IsJumpPressed);
+        _keyboardInput?.IsJumpPressed);
 
         public bool IsJumpHeld => IsGameplayInputBlocked() == false && IsAnyButtonPressed(_joystickInput?.IsJumpHeld,
-             _keyboardInput?.IsJumpHeld);
+        _keyboardInput?.IsJumpHeld);
 
         public bool IsAttackPressed => IsGameplayInputBlocked() == false && IsAnyButtonPressed(_joystickInput?.IsAttackPressed,
-             _keyboardInput?.IsAttackPressed);
+        _keyboardInput?.IsAttackPressed);
 
         public bool IsSecondaryAttackPressed => IsGameplayInputBlocked() == false && IsAnyButtonPressed(_joystickInput?.IsSecondaryAttackPressed,
-             _keyboardInput?.IsSecondaryAttackPressed);
+        _keyboardInput?.IsSecondaryAttackPressed);
 
         public bool IsSlidePressed => IsGameplayInputBlocked() == false && IsAnyButtonPressed(_joystickInput?.IsSlidePressed,
-             _keyboardInput?.IsSlidePressed);
+        _keyboardInput?.IsSlidePressed);
 
         public bool IsLiftPressed => IsGameplayInputBlocked() == false && IsAnyButtonPressed(_joystickInput?.IsLiftPressed,
-             _keyboardInput?.IsLiftPressed);
+        _keyboardInput?.IsLiftPressed);
 
         public bool IsDropHeroPressed => IsGameplayInputBlocked() == false && IsAnyButtonPressed(_joystickInput?.IsDropHeroPressed,
-             _keyboardInput?.IsDropHeroPressed);
+        _keyboardInput?.IsDropHeroPressed);
 
         public bool IsOpenMapPressed => IsGameplayInputBlocked() == false && IsAnyButtonPressed(_joystickInput?.IsOpenMapPressed,
-             _keyboardInput?.IsOpenMapPressed);
+        _keyboardInput?.IsOpenMapPressed);
 
         public bool IsMenuPressed => _isInputBlocked == false && _isShopOpen == false && IsAnyButtonPressed(_joystickInput?.IsMenuPressed,
-             _keyboardInput?.IsMenuPressed);
+        _keyboardInput?.IsMenuPressed);
 
         public bool IsOpenShopOrChestPressed => _isInputBlocked == false && IsAnyButtonPressed(_joystickInput?.IsOpenShopOrChestPressed,
-             _keyboardInput?.IsOpenShopOrChestPressed);
+        _keyboardInput?.IsOpenShopOrChestPressed);
 
         public void BlockInput(bool isBlocked)
         {

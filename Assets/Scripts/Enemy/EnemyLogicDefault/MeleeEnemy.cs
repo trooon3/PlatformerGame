@@ -177,9 +177,10 @@ namespace EnemyLogicDefault
             FacePlayerIfPossible();
             Vector2 attackCenter = CalculateAttackCenter();
             Collider2D playerCollider = Physics2D.OverlapBox(attackCenter,
-                 _attackSize,
-                 BoxRotationAngle,
-                 LayerMask.GetMask(PlayerLayerName));
+            _attackSize,
+            BoxRotationAngle,
+            LayerMask.GetMask(PlayerLayerName));
+
             if (playerCollider == null)
             {
                 _audioController?.PlayAttackMissSound();
@@ -284,8 +285,8 @@ namespace EnemyLogicDefault
         {
             float directionSign = Mathf.Sign(directionX);
             transform.localScale = new Vector3(directionSign * Mathf.Abs(transform.localScale.x),
-                 transform.localScale.y,
-                 transform.localScale.z);
+            transform.localScale.y,
+            transform.localScale.z);
         }
 
         private void OnAttackRangeChanged(bool isInRange)

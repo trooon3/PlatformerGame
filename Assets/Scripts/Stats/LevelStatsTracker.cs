@@ -39,7 +39,9 @@ namespace Foxberry
                 Instance = this;
             }
             else
+            {
                 Destroy(gameObject);
+            }
         }
 
         private void OnEnable()

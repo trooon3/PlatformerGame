@@ -54,9 +54,9 @@ namespace Foxberry.Shop
             else
             {
                 _uiManager.UpdateRightPanel(null,
-                     null,
-                     null,
-                     GetCurrencyDescription(_navigationController.CurrentCurrency));
+                null,
+                null,
+                GetCurrencyDescription(_navigationController.CurrentCurrency));
             }
         }
 

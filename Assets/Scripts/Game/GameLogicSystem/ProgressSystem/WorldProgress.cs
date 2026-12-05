@@ -5,8 +5,6 @@ namespace GameLogic
 {
     public sealed class WorldProgress : MonoBehaviour
     {
-        private static IWorldProgress Store => GameServices.Progress;
-
         public static WorldProgress Instance { get; private set; }
 
         public static bool IsChestOpened(string chestId) => Store.IsChestOpened(chestId);
@@ -26,6 +24,8 @@ namespace GameLogic
         public static void AddKey(KeyColor color) => Store.AddKey(color);
 
         public static void RemoveKey(KeyColor color) => Store.RemoveKey(color);
+
+        private static IWorldProgress Store => GameServices.Progress;
 
         private void Awake()
         {

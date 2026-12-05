@@ -191,7 +191,9 @@ namespace NPC
                 CloseShop();
             }
             else
+            {
                 OpenShop();
+            }
         }
 
         private void SetAnimation(int state)

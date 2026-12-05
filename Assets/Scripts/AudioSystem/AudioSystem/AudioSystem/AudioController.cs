@@ -148,27 +148,27 @@ namespace AudioSystem
             {
                 case HeroAnimationState.Attack:
                     PlaySoundWithDelay(hitConnected
-                        ? _soundConfiguration.Attack1HitSound
-                        : _soundConfiguration.Attack1MissSound,
-                         _soundConfiguration.Attack1SoundDelay);
+                    ? _soundConfiguration.Attack1HitSound
+                    : _soundConfiguration.Attack1MissSound,
+                    _soundConfiguration.Attack1SoundDelay);
                     break;
                 case HeroAnimationState.Attack2:
                     PlaySoundWithDelay(hitConnected
-                        ? _soundConfiguration.Attack2HitSound
-                        : _soundConfiguration.Attack2MissSound,
-                         _soundConfiguration.Attack2SoundDelay);
+                    ? _soundConfiguration.Attack2HitSound
+                    : _soundConfiguration.Attack2MissSound,
+                    _soundConfiguration.Attack2SoundDelay);
                     break;
                 case HeroAnimationState.Attack3:
                     PlaySoundWithDelay(hitConnected
-                        ? _soundConfiguration.Attack3HitSound
-                        : _soundConfiguration.Attack3MissSound,
-                         _soundConfiguration.Attack3SoundDelay);
+                    ? _soundConfiguration.Attack3HitSound
+                    : _soundConfiguration.Attack3MissSound,
+                    _soundConfiguration.Attack3SoundDelay);
                     break;
                 case HeroAnimationState.AirAttack:
                     PlaySoundWithDelay(hitConnected
-                        ? _soundConfiguration.AirAttackHitSound
-                        : _soundConfiguration.AirAttackMissSound,
-                         _soundConfiguration.AirAttackSoundDelay);
+                    ? _soundConfiguration.AirAttackHitSound
+                    : _soundConfiguration.AirAttackMissSound,
+                    _soundConfiguration.AirAttackSoundDelay);
                     break;
             }
         }

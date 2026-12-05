@@ -13,9 +13,9 @@ namespace GameLogic
         public static IWorldProgress Progress { get; private set; }
 
         public static void Configure(IGameSaveStore saveStore,
-             IGameSnapshotCapture snapshot,
-             IProgressPreferences preferences,
-             IWorldProgress progress)
+        IGameSnapshotCapture snapshot,
+        IProgressPreferences preferences,
+        IWorldProgress progress)
         {
             SaveStore = saveStore ?? throw new System.ArgumentNullException(nameof(saveStore));
             Snapshot = snapshot ?? throw new System.ArgumentNullException(nameof(snapshot));
@@ -32,9 +32,9 @@ namespace GameLogic
 
             var preferences = new UnityProgressPreferences();
             Configure(new JsonGameSaveStore(Application.persistentDataPath),
-                 new UnityGameSnapshotCapture(),
-                 preferences,
-                 new WorldProgressStore(preferences));
+            new UnityGameSnapshotCapture(),
+            preferences,
+            new WorldProgressStore(preferences));
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

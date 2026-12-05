@@ -23,10 +23,10 @@ namespace DoorControl
         private bool _ownsTemporaryPrefab;
 
         public BossDoorMessageView(MonoBehaviour host,
-             GameObject interactionPrefab,
-             GameObject temporaryPrefab,
-             int sortingOrder,
-             Func<bool> isBlocked)
+        GameObject interactionPrefab,
+        GameObject temporaryPrefab,
+        int sortingOrder,
+        Func<bool> isBlocked)
         {
             _host = host;
             _interactionMessagePrefab = interactionPrefab;

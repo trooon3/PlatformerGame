@@ -28,11 +28,6 @@ namespace GeneralLogicEnemies
             return _enemyId;
         }
 
-        private void Start()
-        {
-            InitializeEnemyRegistration();
-        }
-
         public void MarkEnemyKilled()
         {
             if (_isDead || _isRegistered == false || _isQuitting)
@@ -42,6 +37,11 @@ namespace GeneralLogicEnemies
 
             _isDead = true;
             EnemyRegistry.Instance?.MarkEnemyKilled(_enemyId);
+        }
+
+        private void Start()
+        {
+            InitializeEnemyRegistration();
         }
 
         private void OnDestroy()
@@ -87,10 +87,10 @@ namespace GeneralLogicEnemies
 
             string cleanObjectName = gameObject.name.Replace("(Clone)", string.Empty).Trim();
             _enemyId = string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                 DefaultIdFormat,
-                 cleanObjectName,
-                 transform.position.x,
-                 transform.position.y);
+            DefaultIdFormat,
+            cleanObjectName,
+            transform.position.x,
+            transform.position.y);
         }
     }
 }

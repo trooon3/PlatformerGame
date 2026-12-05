@@ -46,7 +46,7 @@ namespace Player.StateMachine
                 if (InputProvider != null && !InputProvider.IsJumpHeld)
                 {
                     _rigidbody.velocity = new Vector2(_rigidbody.velocity.x,
-                         _rigidbody.velocity.y * _hero.Data.JumpCutMultiplier);
+                    _rigidbody.velocity.y * _hero.Data.JumpCutMultiplier);
                     _isJumpCutApplied = true;
                 }
             }

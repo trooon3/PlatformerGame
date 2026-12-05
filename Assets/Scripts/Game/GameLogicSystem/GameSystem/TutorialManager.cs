@@ -4,12 +4,11 @@ namespace Foxberry
 {
     public sealed class TutorialManager : MonoBehaviour
     {
+        private static bool _isTutorialShown = false;
         private const float PausedTimeScale = 0f;
         private const float NormalTimeScale = 1f;
         private readonly GamePauseScope _pause = new GamePauseScope();
-        private static bool _isTutorialShown = false;
-        [SerializeField]
-        private GameObject _tutorialPanel;
+        [SerializeField] private GameObject _tutorialPanel;
 
         public static void ResetTutorial()
         {

@@ -21,11 +21,11 @@ namespace Foxberry
         private bool _isVictorySequencePlaying;
 
         public VictorySequencePlayer(MonoBehaviour host,
-             VideoPlayer player,
-             GameObject panel,
-             string fileName,
-             AudioController audio,
-             Action hideDoor)
+        VideoPlayer player,
+        GameObject panel,
+        string fileName,
+        AudioController audio,
+        Action hideDoor)
         {
             _host = host;
             _victoryVideoPlayer = player;

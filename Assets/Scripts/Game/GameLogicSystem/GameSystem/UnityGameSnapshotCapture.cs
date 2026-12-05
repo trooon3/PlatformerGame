@@ -70,8 +70,8 @@ namespace GameLogic
             }
 
             save.WalletBalance = new CoinData(WalletManager.Instance.GetCoins(CoinType.Bronze),
-                 WalletManager.Instance.GetCoins(CoinType.Silver),
-                 WalletManager.Instance.GetCoins(CoinType.Gold));
+            WalletManager.Instance.GetCoins(CoinType.Silver),
+            WalletManager.Instance.GetCoins(CoinType.Gold));
         }
     }
 }

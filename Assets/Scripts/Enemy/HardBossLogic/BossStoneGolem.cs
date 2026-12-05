@@ -172,14 +172,14 @@ namespace HardBossLogic
                 : null) ?? FindAnyObjectByType<AudioController>();
             _audio = new BossAudio(output, _bossMusic);
             _intro = new BossIntroSequence(this,
-                 _introVideoPlayer,
-                 _videoPanel,
-                 _videoFileName,
-                 _healthBar,
-                 output,
-                 StopMovement,
-                 _audio.StartMusic,
-                 () => _currentState != BossStoneGolemState.Death);
+            _introVideoPlayer,
+            _videoPanel,
+            _videoFileName,
+            _healthBar,
+            output,
+            StopMovement,
+            _audio.StartMusic,
+            () => _currentState != BossStoneGolemState.Death);
             if (_videoPanel != null)
             {
                 _videoPanel.SetActive(false);
@@ -368,9 +368,9 @@ namespace HardBossLogic
                 ? Vector2.right
                 : Vector2.left;
             RaycastHit2D hit = Physics2D.Raycast(_laserFirePoint.position,
-                 rayDirection,
-                 MaximumBeamLength,
-                 _playerLayerMask);
+            rayDirection,
+            MaximumBeamLength,
+            _playerLayerMask);
             if (hit.collider == null)
             {
                 return;
@@ -454,14 +454,14 @@ namespace HardBossLogic
             return variations[UnityEngine.Random.Range(0, variations.Length)];
         }
 
-        private void PlayAttackSound() => _audio.Play(GetRandomClip(_attackSound, _attackSoundVariations),
-             _soundEffectVolume);
+        private void PlayAttackSound() => _audio.Play(GetRandomClip(_attackSound, 
+            _attackSoundVariations),_soundEffectVolume);
 
-        private void PlayAttackMissSound() => _audio.Play(_attackMissSound,
-             _soundEffectVolume * AttackMissSoundVolumeMultiplier);
+        private void PlayAttackMissSound() => _audio.Play(_attackMissSound, 
+            _soundEffectVolume * AttackMissSoundVolumeMultiplier);
 
-        private void PlayTakeDamageSound() => _audio.Play(GetRandomClip(_takeDamageSound, _takeDamageSoundVariations),
-             _soundEffectVolume);
+        private void PlayTakeDamageSound() => _audio.Play(GetRandomClip(_takeDamageSound, 
+            _takeDamageSoundVariations), _soundEffectVolume);
 
         private void PlayDeathSound() => _audio.Play(_deathSound, _soundEffectVolume);
 

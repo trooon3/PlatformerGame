@@ -185,17 +185,17 @@ namespace Foxberry
             _access = new MiniMapAccessPolicy(_isMapLocked);
             _access.Load();
             _markers = new MiniMapMarkerController(_miniMapPanel,
-                 _playerMarker,
-                 _playerTransform,
-                 _shops,
-                 _keyMarkers,
-                 _keyCollectedMarkers,
-                 _keyAnchors,
-                 _checkpoints,
-                 _checkpointMarkers,
-                 _checkpointMarkerPrefab,
-                 new MiniMapProjection(_locations,
-                 _mapUISize));
+            _playerMarker,
+            _playerTransform,
+            _shops,
+            _keyMarkers,
+            _keyCollectedMarkers,
+            _keyAnchors,
+            _checkpoints,
+            _checkpointMarkers,
+            _checkpointMarkerPrefab,
+            new MiniMapProjection(_locations,
+            _mapUISize));
             _view = new MiniMapView(_miniMapPanel, _lockOverlay, _miniMapImage);
             _markers.Hide();
         }

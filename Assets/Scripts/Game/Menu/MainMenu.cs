@@ -288,8 +288,6 @@ namespace Foxberry
             GameProgressResetter.Reset();
         }
 
-
-
         private void LoadFirstLevel()
         {
             StartCoroutine(_sceneLoading.Load(FirstLevelName));

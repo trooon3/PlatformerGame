@@ -160,13 +160,10 @@ namespace GameLogic
 
                 if (isMagnetizing)
                 {
-                    Vector3 targetPosition = Hero.Instance.transform.position + new Vector3(0f,
-                         _magnetTargetOffsetY,
-                         0f);
+                    Vector3 targetPosition = Hero.Instance.transform.position + new Vector3(0f, _magnetTargetOffsetY, 0f);
                     currentSpeed += _magnetAcceleration * Time.deltaTime;
-                    transform.position = Vector3.MoveTowards(transform.position,
-                         targetPosition,
-                         currentSpeed * Time.deltaTime);
+                    transform.position = Vector3.MoveTowards(transform.position,targetPosition,currentSpeed * Time.deltaTime);
+
                     if (Vector3.Distance(transform.position, targetPosition) <= _collectionDistance)
                     {
                         Collect();

@@ -172,14 +172,14 @@ namespace MiddleBossLogic
             AudioController output = FindFirstObjectByType<AudioController>();
             _audio = new BossAudio(output, _bossMusic);
             _intro = new BossIntroSequence(this,
-                 _introVideoPlayer,
-                 _videoPanel,
-                 _videoFileName,
-                 _healthBar,
-                 output,
-                 StopMovement,
-                 _audio.StartMusic,
-                 () => !_isDead);
+            _introVideoPlayer,
+            _videoPanel,
+            _videoFileName,
+            _healthBar,
+            output,
+            StopMovement,
+            _audio.StartMusic,
+            () => !_isDead);
             if (_videoPanel != null)
             {
                 _videoPanel.SetActive(false);
@@ -250,8 +250,8 @@ namespace MiddleBossLogic
             }
 
             Collider2D playerCollider = Physics2D.OverlapCircle(_groundCheckPoint.position,
-                 _detectionRadius,
-                 _playerLayer);
+            _detectionRadius,
+            _playerLayer);
             if (playerCollider == null)
             {
                 return;

@@ -202,9 +202,9 @@ namespace Foxberry
             _lastAttackTime = Time.time;
             bool useStrongAttack = Random.value <= StrongAttackProbability;
             int animationIndex = useStrongAttack
-                ? RegularAttackAnimationCount
-                : Random.Range(0,
-                 RegularAttackAnimationCount);
+            ? RegularAttackAnimationCount
+            : Random.Range(0,
+            RegularAttackAnimationCount);
             SetAnimationState((EnemyAnimationState)animationIndex);
             _attackCoroutine = StartCoroutine(AttackRoutine(useStrongAttack));
         }
@@ -224,9 +224,9 @@ namespace Foxberry
         private bool ApplyAttackDamage(int damage)
         {
             return AttackHitResolver.TryApplyBox(CalculateAttackCenter(),
-                 _attackSize,
-                 LayerMask.GetMask(PlayerLayerName),
-                 damage);
+            _attackSize,
+            LayerMask.GetMask(PlayerLayerName),
+            damage);
         }
 
         private Vector2 CalculateAttackCenter()

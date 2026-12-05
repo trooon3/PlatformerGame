@@ -15,13 +15,13 @@ namespace Player.Abilities
         private readonly float _slideDuration;
 
         public Slide(Rigidbody2D rigidbody,
-             BoxCollider2D boxCollider,
-             float slideSpeed,
-             float slideDuration,
-             Vector2 slideColliderSize,
-             Vector2 slideColliderOffset,
-             Vector2 standColliderSize,
-             Vector2 standColliderOffset)
+        BoxCollider2D boxCollider,
+        float slideSpeed,
+        float slideDuration,
+        Vector2 slideColliderSize,
+        Vector2 slideColliderOffset,
+        Vector2 standColliderSize,
+        Vector2 standColliderOffset)
         {
             _rigidbody = rigidbody;
             _boxCollider = boxCollider;

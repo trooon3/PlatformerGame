@@ -267,10 +267,10 @@ namespace GeneralLogicEnemies
 
             string cleanObjectName = enemy.gameObject.name.Replace("(Clone)", string.Empty).Trim();
             return string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                 DefaultIdFormat,
-                 cleanObjectName,
-                 enemy.transform.position.x,
-                 enemy.transform.position.y);
+            DefaultIdFormat,
+            cleanObjectName,
+            enemy.transform.position.x,
+            enemy.transform.position.y);
         }
 
         private bool IsInvalidEnemyId(string enemyId)

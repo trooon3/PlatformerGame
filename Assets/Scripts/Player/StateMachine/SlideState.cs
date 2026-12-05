@@ -14,13 +14,13 @@ namespace Player.StateMachine
         {
             _hero = hero;
             _slideAbility = new Slide(_hero.Rigidbody,
-                 _hero.GetComponent<BoxCollider2D>(),
-                 _hero.Data.SlideSpeed,
-                 _hero.Data.SlideDuration,
-                 _hero.Data.SlideColliderSize,
-                 _hero.Data.SlideColliderOffset,
-                 _hero.Data.StandColliderSize,
-                 _hero.Data.StandColliderOffset);
+            _hero.GetComponent<BoxCollider2D>(),
+            _hero.Data.SlideSpeed,
+            _hero.Data.SlideDuration,
+            _hero.Data.SlideColliderSize,
+            _hero.Data.SlideColliderOffset,
+            _hero.Data.StandColliderSize,
+            _hero.Data.StandColliderOffset);
         }
 
         public void Enter()

@@ -18,10 +18,10 @@ namespace Player.Abilities
         private bool _onePunchSystemChecked;
 
         public MeleeAttack(Transform attackOrigin,
-             float attackRange,
-             float attackAngle,
-             LayerMask enemyLayerMask,
-             Hero hero)
+        float attackRange,
+        float attackAngle,
+        LayerMask enemyLayerMask,
+        Hero hero)
         {
             _attackOrigin = attackOrigin;
             _attackRange = attackRange;
@@ -39,8 +39,8 @@ namespace Player.Abilities
 
             InitializeDamageBonusService();
             Collider2D[] hitColliders = Physics2D.OverlapCircleAll(_attackOrigin.position,
-                 _attackRange,
-                 _enemyLayerMask);
+            _attackRange,
+            _enemyLayerMask);
             bool hitConnected = false;
             OnePunchManSystem onePunchSystem = GetOnePunchSystem();
             foreach (Collider2D hitCollider in hitColliders)
@@ -86,9 +86,9 @@ namespace Player.Abilities
         }
 
         private void ApplyDamageToEnemy(Entity enemyEntity,
-             GameObject enemyObject,
-             int baseDamage,
-             OnePunchManSystem onePunchSystem)
+        GameObject enemyObject,
+        int baseDamage,
+        OnePunchManSystem onePunchSystem)
         {
             bool wasInstakill = onePunchSystem != null && onePunchSystem.IsActive && onePunchSystem.CheckForInstakill(enemyEntity);
             if (wasInstakill)

@@ -70,22 +70,21 @@ namespace Foxberry.Shop
         private ShopItemDetailsView _details;
 
         public event Action<CoinType> OnCurrencyTabClicked;
+        public Button BuyButton => _buyButton;
 
         private ShopItemDetailsView Details => _details ??= new ShopItemDetailsView(_detailsNameText,
-             _detailsTitleDivider,
-             _detailsDescriptionText,
-             _detailsItemIcon,
-             _purchaseFrameObject,
-             _priceTextObject,
-             _priceIconObject,
-             _buyButtonObject,
-             _detailsPriceText,
-             _detailsPriceCurrencyIcon,
-             _buyButton,
-             GetCurrencyColor,
-             GetCurrencySprite);
-
-        public Button BuyButton => _buyButton;
+        _detailsTitleDivider,
+        _detailsDescriptionText,
+        _detailsItemIcon,
+        _purchaseFrameObject,
+        _priceTextObject,
+        _priceIconObject,
+        _buyButtonObject,
+        _detailsPriceText,
+        _detailsPriceCurrencyIcon,
+        _buyButton,
+        GetCurrencyColor,
+        GetCurrencySprite);
 
         public void UpdateRightPanel(IShopItem item, Sprite icon, string customName = null, string customMessage = null)
         {
@@ -219,6 +218,7 @@ namespace Foxberry.Shop
             {
                 eventID = EventTriggerType.PointerDown
             };
+
             clickEntry.callback.AddListener((data) =>
             {
                 PointerEventData pointerData = data as PointerEventData;
@@ -227,6 +227,7 @@ namespace Foxberry.Shop
                     OnCurrencyTabClicked?.Invoke(currency);
                 }
             });
+
             trigger.triggers.Add(clickEntry);
         }
 

@@ -270,9 +270,9 @@ namespace EnemyLogicWithEnhancedStrike
         private bool CheckForHit(Vector2 center, Vector2 size, int damage)
         {
             Collider2D[] hits = Physics2D.OverlapBoxAll(center,
-                 size,
-                 BoxRotationAngle,
-                 LayerMask.GetMask(PlayerLayerName));
+            size,
+            BoxRotationAngle,
+            LayerMask.GetMask(PlayerLayerName));
             bool hitConnected = false;
             foreach (Collider2D hit in hits)
             {
@@ -411,8 +411,8 @@ namespace EnemyLogicWithEnhancedStrike
 
             float scaleSign = Mathf.Sign(direction.x);
             transform.localScale = new Vector3(scaleSign * Mathf.Abs(transform.localScale.x),
-                 transform.localScale.y,
-                 transform.localScale.z);
+            transform.localScale.y,
+            transform.localScale.z);
         }
 
         private void PlayAnimation(string animationName)

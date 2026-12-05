@@ -20,10 +20,10 @@ namespace Player.StateMachine
             _baseDamage = baseDamage;
             _animationState = animationState;
             _meleeAttack = new MeleeAttack(attackPoint,
-                 AttackRange,
-                 AttackAngle,
-                 LayerMask.GetMask(EnemyLayerName),
-                 hero);
+            AttackRange,
+            AttackAngle,
+            LayerMask.GetMask(EnemyLayerName),
+            hero);
         }
 
         protected Hero Hero { get; }

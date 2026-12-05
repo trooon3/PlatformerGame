@@ -168,14 +168,14 @@ namespace HardBossLogic
             AudioController output = FindFirstObjectByType<AudioController>();
             _audio = new BossAudio(output, _bossMusic);
             _intro = new BossIntroSequence(this,
-                 _introVideoPlayer,
-                 _videoPanel,
-                 _videoFileName,
-                 _healthBar,
-                 output,
-                 StopMovement,
-                 _audio.StartMusic,
-                 () => _currentState != BossState.Death);
+            _introVideoPlayer,
+            _videoPanel,
+            _videoFileName,
+            _healthBar,
+            output,
+            StopMovement,
+            _audio.StartMusic,
+            () => _currentState != BossState.Death);
             if (_videoPanel != null)
             {
                 _videoPanel.SetActive(false);
@@ -289,12 +289,16 @@ namespace HardBossLogic
             if (distanceToPlayer <= _meleeRange && Time.time >= _lastAttackTime + _attackCooldown)
             {
                 _lastAttackTime = Time.time;
+
                 if (UnityEngine.Random.Range(0, SpinAttackChance) == 0)
                 {
                     SwitchState(BossState.SpinAttack);
                 }
                 else
+                {
                     SwitchState(BossState.Attack);
+                }
+                    
                 return;
             }
 
