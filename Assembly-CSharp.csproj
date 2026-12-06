@@ -154,6 +154,7 @@
     <Compile Include="Assets\Scripts\Player\Hero\AnimationService.cs" />
     <Compile Include="Assets\Scripts\Key\KeySprite.cs" />
     <Compile Include="Assets\Scripts\Coin\System\CoinSystemInitializer.cs" />
+    <Compile Include="Assets\Scripts\Game\GameLogicSystem\ProgressSystem\GameBootstrapper.cs" />
     <Compile Include="Assets\Scripts\Coin\Logic\ICoin.cs" />
     <Compile Include="Assets\PluginYourGames\Scripts\Server\ServerJson.cs" />
     <Compile Include="Assets\Scripts\Enemy\GeneralLogicEnemies\EnemyRegistry.cs" />

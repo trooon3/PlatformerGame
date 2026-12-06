@@ -3,8 +3,8 @@
   "WorkspaceRootPath": "D:\\Platformer_Git\\PlatformerGame\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0115E60E-F0CD-BE1B-22BF-B53E041EF85E}|Assembly-CSharp.csproj|d:\\platformer_git\\platformergame\\assets\\scripts\\wallet\\walletmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0115E60E-F0CD-BE1B-22BF-B53E041EF85E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\wallet\\walletmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0115E60E-F0CD-BE1B-22BF-B53E041EF85E}|Assembly-CSharp.csproj|d:\\platformer_git\\platformergame\\assets\\scripts\\player\\hero\\hero.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0115E60E-F0CD-BE1B-22BF-B53E041EF85E}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\hero\\hero.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -19,14 +19,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "WalletManager.cs",
-              "DocumentMoniker": "D:\\Platformer_Git\\PlatformerGame\\Assets\\Scripts\\Wallet\\WalletManager.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\Wallet\\WalletManager.cs",
-              "ToolTip": "D:\\Platformer_Git\\PlatformerGame\\Assets\\Scripts\\Wallet\\WalletManager.cs",
-              "RelativeToolTip": "Assets\\Scripts\\Wallet\\WalletManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAwAAAAAAAAAA==",
+              "Title": "Hero.cs",
+              "DocumentMoniker": "D:\\Platformer_Git\\PlatformerGame\\Assets\\Scripts\\Player\\Hero\\Hero.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\Hero\\Hero.cs",
+              "ToolTip": "D:\\Platformer_Git\\PlatformerGame\\Assets\\Scripts\\Player\\Hero\\Hero.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Player\\Hero\\Hero.cs",
+              "ViewState": "AgIAAGkBAAAAAAAAAAAwwI4BAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-23T09:18:33.968Z",
+              "WhenOpened": "2026-12-06T14:39:39.462Z",
               "EditorCaption": ""
             }
           ]

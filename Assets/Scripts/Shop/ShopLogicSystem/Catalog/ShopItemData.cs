@@ -1,3 +1,4 @@
+using System;
 using GameLogic;
 using Player;
 using Player.Abilities;
@@ -5,9 +6,18 @@ using UnityEngine;
 
 namespace Controller.Shop
 {
-    [System.Serializable]
+    [Serializable]
     public sealed class ShopItemData : IShopItem
     {
+        private const string LegacyPurchaseKeyPrefix = "Item_";
+        private const string LegacyPurchaseKeySuffix = "_Purchased";
+        private const string ShopPurchaseKeyPrefix = "ShopItem_";
+        private const string ShopPurchaseKeySuffix = "_Purchased";
+        private const string ArmorUsesKey = "ArmorPlates_Used";
+        private const string LegacyArmorUsesKey = "ArmorPlatesUsed";
+        private const int PurchasedValue = 1;
+        private const int NotPurchasedValue = 0;
+
         [SerializeField]
         private string _itemId;
         [SerializeField]
@@ -20,6 +30,17 @@ namespace Controller.Shop
         private CoinType _currencyType;
         [SerializeField]
         private bool _isSold;
+
+        [NonSerialized]
+        private IWalletManager _wallet;
+        [NonSerialized]
+        private IGameProgressSave _save;
+        [NonSerialized]
+        private IProgressPreferences _preferences;
+        [NonSerialized]
+        private Hero _hero;
+        [NonSerialized]
+        private ArmorManager _armorManager;
 
         public string ItemId => _itemId;
 
@@ -40,56 +61,52 @@ namespace Controller.Shop
                     return false;
                 }
 
-                AbilityManager abilityManager = FindAbilityManager();
-                if (abilityManager != null)
+                AbilityManager abilityManager = _hero != null ? _hero.AbilityManager : null;
+                if (_itemId == ShopItemIds.ActivateLastChance)
                 {
-                    return IsAbilityUnlocked(abilityManager);
+                    return abilityManager != null && abilityManager.IsLastChanceActive;
                 }
 
-                if (SaveSystem.Instance != null && SaveSystem.Instance.CurrentSave?.Purchases != null)
+                if (abilityManager != null && TryGetAbilityPurchaseState(abilityManager, out bool isUnlocked))
                 {
-                    return SaveSystem.Instance.CurrentSave.Purchases.Contains(_itemId);
+                    return isUnlocked || _isSold || IsPurchaseRecorded();
                 }
 
-                return _isSold;
+                return _isSold || IsPurchaseRecorded();
             }
+            set => _isSold = value;
+        }
 
-            set
-            {
-                if (_itemId == ShopItemIds.RestoreArmor || _itemId == ShopItemIds.ActivateLastChance)
-                {
-                    return;
-                }
-
-                _isSold = value;
-                if (value)
-                {
-                    SaveSystem.Instance?.MarkItemPurchased(_itemId);
-                }
-            }
+        public void Configure(IWalletManager wallet,
+            IGameProgressSave save,
+            IProgressPreferences preferences,
+            Hero hero,
+            ArmorManager armorManager)
+        {
+            _wallet = wallet;
+            _save = save;
+            _preferences = preferences;
+            _hero = hero;
+            _armorManager = armorManager;
         }
 
         public bool CanBePurchased()
         {
-            if (WalletManager.Instance == null)
-            {
-                return false;
-            }
-
-            if (WalletManager.Instance.GetCoins(_currencyType) < _price)
+            if (_wallet == null || _wallet.GetCoins(_currencyType) < _price)
             {
                 return false;
             }
 
             if (_itemId == ShopItemIds.RestoreArmor)
             {
-                ArmorManager armorManager = FindArmorManager();
-                return armorManager != null && armorManager.IsArmorUnlocked() && armorManager.CurrentArmor < armorManager.MaxArmor;
+                return _armorManager != null
+                    && _armorManager.IsArmorUnlocked()
+                    && _armorManager.CurrentArmor < _armorManager.MaxArmor;
             }
 
             if (_itemId == ShopItemIds.ActivateLastChance)
             {
-                AbilityManager abilityManager = FindAbilityManager();
+                AbilityManager abilityManager = _hero != null ? _hero.AbilityManager : null;
                 return abilityManager != null && abilityManager.IsLastChanceActive == false;
             }
 
@@ -98,75 +115,104 @@ namespace Controller.Shop
 
         public void Purchase()
         {
-            if (_itemId == ShopItemIds.RestoreArmor)
+            if (_itemId != ShopItemIds.RestoreArmor && _itemId != ShopItemIds.ActivateLastChance)
             {
-                IncrementArmorPlatesUsage();
+                _isSold = true;
+            }
+        }
+
+        public bool HasLegacyPurchaseRecord()
+        {
+            if (string.IsNullOrEmpty(_itemId) || _preferences == null)
+            {
+                return false;
+            }
+
+            return _preferences.GetInt(GetLegacyPurchaseKey(), NotPurchasedValue) == PurchasedValue
+                || _preferences.GetInt(GetShopPurchaseKey(), NotPurchasedValue) == PurchasedValue;
+        }
+
+        public void MigrateArmorUsageKey()
+        {
+            if (_preferences == null || _preferences.HasKey(ArmorUsesKey) || _preferences.HasKey(LegacyArmorUsesKey) == false)
+            {
                 return;
             }
 
-            IsSold = true;
-            SavePurchaseState();
+            _preferences.SetInt(ArmorUsesKey, _preferences.GetInt(LegacyArmorUsesKey, 0));
+            _preferences.Save();
         }
 
-        private bool IsAbilityUnlocked(AbilityManager abilityManager)
+        private bool IsPurchaseRecorded()
         {
-            return _itemId switch
+            if (_save?.CurrentSave?.Purchases != null && _save.CurrentSave.Purchases.Contains(_itemId))
             {
-                ShopItemIds.UnlockMap => abilityManager.HasMap,
-                ShopItemIds.UnlockDash => abilityManager.HasDash,
-                ShopItemIds.UnlockAnatomy => abilityManager.HasAnatomy,
-                ShopItemIds.UnlockArmor => abilityManager.HasArmor,
-                ShopItemIds.UnlockSwampDamageBonus => abilityManager.HasSwampDamageBonus,
-                ShopItemIds.ActivateLastChance => abilityManager.IsLastChanceActive,
-                ShopItemIds.UnlockSkeletonDamageBonus => abilityManager.HasSkeletonDamageBonus,
-                ShopItemIds.UnlockDemonDamageBonus => abilityManager.HasDemonDamageBonus,
-                ShopItemIds.UnlockSpiderDamageBonus => abilityManager.HasSpiderDamageBonus,
-                ShopItemIds.UnlockZombieDamageBonus => abilityManager.HasZombieDamageBonus,
-                ShopItemIds.UnlockPassiveHealthRegeneration => abilityManager.HasPassiveHealthRegeneration,
-                ShopItemIds.UnlockRobocopRegeneration => abilityManager.HasRobocopRegeneration,
-                ShopItemIds.UnlockVampireAbility => abilityManager.HasVampireAbility,
-                ShopItemIds.UnlockOnePunchManAbility => abilityManager.HasOnePunchManAbility,
-                ShopItemIds.UnlockBossDamageBonus => abilityManager.HasBossDamageBonus,
-                _ => _isSold,
-            };
-        }
-
-        private AbilityManager FindAbilityManager()
-        {
-            Hero hero = Object.FindFirstObjectByType<Hero>();
-            return hero != null
-                ? hero.AbilityManager
-                : null;
-        }
-
-        private ArmorManager FindArmorManager()
-        {
-            Hero hero = Object.FindFirstObjectByType<Hero>();
-            if (hero != null)
-            {
-                ArmorManager heroArmorManager = hero.GetComponent<ArmorManager>();
-                if (heroArmorManager != null)
-                {
-                    return heroArmorManager;
-                }
+                return true;
             }
 
-            return Object.FindFirstObjectByType<ArmorManager>();
+            return HasLegacyPurchaseRecord();
         }
 
-        private void SavePurchaseState()
+        private bool TryGetAbilityPurchaseState(AbilityManager abilityManager, out bool isUnlocked)
         {
-            const int purchasedValue = 1;
-            PlayerPrefs.SetInt($"Item_{_itemId}_Purchased", purchasedValue);
-            PlayerPrefs.Save();
+            switch (_itemId)
+            {
+                case ShopItemIds.UnlockMap:
+                    isUnlocked = abilityManager.HasMap;
+                    return true;
+                case ShopItemIds.UnlockDash:
+                    isUnlocked = abilityManager.HasDash;
+                    return true;
+                case ShopItemIds.UnlockAnatomy:
+                    isUnlocked = abilityManager.HasAnatomy;
+                    return true;
+                case ShopItemIds.UnlockArmor:
+                    isUnlocked = abilityManager.HasArmor;
+                    return true;
+                case ShopItemIds.UnlockSwampDamageBonus:
+                    isUnlocked = abilityManager.HasSwampDamageBonus;
+                    return true;
+                case ShopItemIds.UnlockSkeletonDamageBonus:
+                    isUnlocked = abilityManager.HasSkeletonDamageBonus;
+                    return true;
+                case ShopItemIds.UnlockDemonDamageBonus:
+                    isUnlocked = abilityManager.HasDemonDamageBonus;
+                    return true;
+                case ShopItemIds.UnlockSpiderDamageBonus:
+                    isUnlocked = abilityManager.HasSpiderDamageBonus;
+                    return true;
+                case ShopItemIds.UnlockZombieDamageBonus:
+                    isUnlocked = abilityManager.HasZombieDamageBonus;
+                    return true;
+                case ShopItemIds.UnlockPassiveHealthRegeneration:
+                    isUnlocked = abilityManager.HasPassiveHealthRegeneration;
+                    return true;
+                case ShopItemIds.UnlockRobocopRegeneration:
+                    isUnlocked = abilityManager.HasRobocopRegeneration;
+                    return true;
+                case ShopItemIds.UnlockVampireAbility:
+                    isUnlocked = abilityManager.HasVampireAbility;
+                    return true;
+                case ShopItemIds.UnlockOnePunchManAbility:
+                    isUnlocked = abilityManager.HasOnePunchManAbility;
+                    return true;
+                case ShopItemIds.UnlockBossDamageBonus:
+                    isUnlocked = abilityManager.HasBossDamageBonus;
+                    return true;
+                default:
+                    isUnlocked = false;
+                    return false;
+            }
         }
 
-        private void IncrementArmorPlatesUsage()
+        private string GetLegacyPurchaseKey()
         {
-            const string armorUsesKey = "ArmorPlatesUsed";
-            int uses = PlayerPrefs.GetInt(armorUsesKey, 0);
-            PlayerPrefs.SetInt(armorUsesKey, uses + 1);
-            PlayerPrefs.Save();
+            return $"{LegacyPurchaseKeyPrefix}{_itemId}{LegacyPurchaseKeySuffix}";
+        }
+
+        private string GetShopPurchaseKey()
+        {
+            return $"{ShopPurchaseKeyPrefix}{_itemId}{ShopPurchaseKeySuffix}";
         }
     }
 }

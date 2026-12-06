@@ -1,5 +1,4 @@
 using System.Collections;
-using Controller;
 using Player;
 using UnityEngine;
 
@@ -183,10 +182,6 @@ namespace GameLogic
         private void AddCoinToWallets()
         {
             WalletManager.Instance?.AddCoins(_coinType, _coinValue);
-            if (PersistentWallet.Instance != null)
-            {
-                PersistentWallet.Instance.AddCoins(_coinType.ToString(), _coinValue);
-            }
         }
 
         private void PlayCollectSound()

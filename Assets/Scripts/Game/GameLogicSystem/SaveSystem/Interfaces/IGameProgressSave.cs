@@ -15,6 +15,8 @@ namespace GameLogic
 
         void MarkEnemyKilled(string id);
 
+        void MarkItemPurchased(string itemId);
+
         void UpdateAbilityData(AbilityManager abilities);
     }
 }

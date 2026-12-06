@@ -31,17 +31,12 @@ namespace Controller
 
         private void InitializeFromSave(CoinData savedCoins)
         {
-            PersistentWallet.Instance?.LoadCoinsFromSave(savedCoins);
             WalletManager.Instance?.LoadFromSaveData(savedCoins);
         }
 
         private void InitializeFromPlayerPrefs()
         {
-            PersistentWallet.Instance?.LoadCoins();
-            if (PersistentWallet.Instance != null && WalletManager.Instance != null)
-            {
-                WalletManager.Instance.LoadFromSaveData(PersistentWallet.Instance.CurrentCoins);
-            }
+            WalletManager.Instance?.LoadWallet();
         }
     }
 }

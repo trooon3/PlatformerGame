@@ -1,5 +1,4 @@
 using System.Collections;
-using Controller;
 using GameLogic;
 using GeneralLogicEnemies;
 using UnityEngine;
@@ -89,10 +88,6 @@ namespace Player.StateMachine
                         WalletManager.Instance.LoadFromSaveData(diskData.WalletBalance);
                     }
 
-                    if (PersistentWallet.Instance != null)
-                    {
-                        PersistentWallet.Instance.LoadFromSaveData(diskData.WalletBalance);
-                    }
                 }
             }
 

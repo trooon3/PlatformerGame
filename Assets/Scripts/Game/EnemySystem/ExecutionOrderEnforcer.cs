@@ -9,9 +9,11 @@ namespace Controller
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void OnBeforeSceneLoad()
         {
+            GameBootstrapper.InitializeBeforeSceneLoad();
             GameServices.EnsureInitialized();
             CreateSystemManager<EnemyRegistry>("EnemyManager");
             CreateSystemManager<SaveSystem>("SaveSystem");
+            CreateSystemManager<WalletManager>("WalletManager");
         }
 
         private static void CreateSystemManager<T>(string managerName)

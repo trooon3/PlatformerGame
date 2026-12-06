@@ -1,35 +1,40 @@
+using System.Collections.Generic;
 using GameLogic;
 using Player;
 using Player.Abilities;
-using UnityEngine;
 
 namespace Controller.Shop
 {
     public sealed class ShopItemPurchaseHandler
     {
-        private readonly Hero _hero;
+        private const string ArmorUsesKey = "ArmorPlates_Used";
+        private const string LegacyArmorUsesKey = "ArmorPlatesUsed";
+        private const int MinimumPurchaseAmount = 1;
         private readonly AbilityManager _abilityManager;
         private readonly ShopItemEffects _effects;
-        private readonly System.Func<IWalletManager> _getWallet;
-        private ShopManager _shopManager;
+        private readonly List<ShopItemData> _items;
+        private readonly IWalletManager _wallet;
+        private readonly IGameProgressSave _save;
+        private readonly IProgressPreferences _preferences;
 
-        public ShopItemPurchaseHandler(Hero hero = null,
-        ArmorManager armorManager = null,
-        ShopManager shopManager = null,
-        System.Func<IWalletManager> getWallet = null)
+        public ShopItemPurchaseHandler(Hero hero,
+            ArmorManager armorManager,
+            List<ShopItemData> items,
+            IWalletManager wallet,
+            IGameProgressSave save,
+            IProgressPreferences preferences)
         {
-            _hero = hero;
-            _abilityManager = _hero != null
-                ? _hero.AbilityManager
-                : null;
-            _effects = new ShopItemEffects(hero, _abilityManager, armorManager ?? hero?.GetComponent<ArmorManager>());
-            _getWallet = getWallet ?? (() => WalletManager.Instance);
-            _shopManager = shopManager;
+            _abilityManager = hero != null ? hero.AbilityManager : null;
+            _effects = new ShopItemEffects(hero, _abilityManager, armorManager);
+            _items = items ?? new List<ShopItemData>();
+            _wallet = wallet;
+            _save = save;
+            _preferences = preferences;
         }
 
         public bool TryPurchaseItem(string itemId)
         {
-            if (string.IsNullOrEmpty(itemId))
+            if (string.IsNullOrWhiteSpace(itemId))
             {
                 return false;
             }
@@ -40,13 +45,19 @@ namespace Controller.Shop
                 return false;
             }
 
+            if (itemId != ShopItemIds.RestoreArmor && _abilityManager == null)
+            {
+                return false;
+            }
+
             if (ProcessPayment(item) == false)
             {
                 return false;
             }
 
             _effects.Apply(itemId);
-            SavePurchase(itemId);
+            item.Purchase();
+            SavePurchase(item);
             return true;
         }
 
@@ -54,59 +65,47 @@ namespace Controller.Shop
 
         public string GetItemName(string itemId) => ShopItemNames.GetItemName(itemId);
 
-        private bool ProcessPayment(ShopItemData item)
-        {
-            IWalletManager wallet = _getWallet();
-            return wallet != null && wallet.TrySpendCoins(item.CurrencyType, item.Price);
-        }
-
         private ShopItemData FindShopItem(string itemId)
         {
-            if (_shopManager == null)
-            {
-                _shopManager = Object.FindFirstObjectByType<ShopManager>();
-            }
-
-            if (_shopManager == null || _shopManager.ShopItems == null)
-            {
-                return null;
-            }
-
-            return _shopManager.ShopItems.Find(item => item.ItemId == itemId);
+            return _items.Find(item => item != null && item.ItemId == itemId);
         }
 
-        private void SavePurchase(string itemId)
+        private bool ProcessPayment(ShopItemData item)
         {
-            if (itemId == ShopItemIds.RestoreArmor)
+            return _wallet != null && _wallet.TrySpendCoins(item.CurrencyType, item.Price);
+        }
+
+        private void SavePurchase(ShopItemData item)
+        {
+            if (item.ItemId == ShopItemIds.RestoreArmor)
             {
-                int uses = PlayerPrefs.GetInt("ArmorPlates_Used", 0);
-                PlayerPrefs.SetInt("ArmorPlates_Used", uses + 1);
-                PlayerPrefs.Save();
+                IncrementArmorUsage();
                 return;
             }
 
-            if (itemId != ShopItemIds.ActivateLastChance)
-            {
-                SaveSystem.Instance?.MarkItemPurchased(itemId);
-            }
-
-            if (_abilityManager != null)
-            {
-                SaveSystem.Instance?.UpdateAbilityData(_abilityManager);
-                ShopPurchaseHistory.Instance?.OnItemPurchased(itemId, _abilityManager);
-            }
-
-            SaveGameAfterPurchase();
-        }
-
-        private void SaveGameAfterPurchase()
-        {
-            if (SaveSystem.Instance == null || _hero == null)
+            if (item.ItemId == ShopItemIds.ActivateLastChance)
             {
                 return;
             }
 
-            SaveSystem.Instance.SaveGame(string.Empty, _hero.transform.position);
+            _save?.MarkItemPurchased(item.ItemId);
+        }
+
+        private void IncrementArmorUsage()
+        {
+            if (_preferences == null)
+            {
+                return;
+            }
+
+            if (_preferences.HasKey(ArmorUsesKey) == false && _preferences.HasKey(LegacyArmorUsesKey))
+            {
+                _preferences.SetInt(ArmorUsesKey, _preferences.GetInt(LegacyArmorUsesKey, 0));
+            }
+
+            int uses = _preferences.GetInt(ArmorUsesKey, 0);
+            _preferences.SetInt(ArmorUsesKey, uses + MinimumPurchaseAmount);
+            _preferences.Save();
         }
     }
 }

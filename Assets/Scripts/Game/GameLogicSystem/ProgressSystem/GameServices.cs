@@ -37,10 +37,5 @@ namespace GameLogic
             new WorldProgressStore(preferences));
         }
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void Initialize()
-        {
-            EnsureInitialized();
-        }
     }
 }

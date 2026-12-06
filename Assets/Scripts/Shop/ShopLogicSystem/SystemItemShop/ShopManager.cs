@@ -11,26 +11,66 @@ namespace Controller.Shop
     {
         private const string HorizontalAxisName = "Horizontal";
         private const string VerticalAxisName = "Vertical";
+
         private readonly List<ShopItemView> _boundViews = new List<ShopItemView>();
+
         [SerializeField]
-        private ShopView _uiManager;
-        private ShopItemPurchaseHandler _purchaseHandler;
+        private ShopUIManager _uiManager;
         [SerializeField]
         private Button _closeButton;
         [SerializeField]
         private AggregatedInputProvider _inputProvider;
-        private IInputProvider _input;
         [SerializeField]
         private List<ShopItemData> _shopItems = new List<ShopItemData>();
         [SerializeField]
         private MiniMapController _miniMapController;
+
+        private IInputProvider _input;
+        private ShopItemPurchaseHandler _purchaseHandler;
         private ShopNavigationController _navigationController;
-        private bool _isShopOpen;
         private ShopSelectionPresenter _presenter;
+        private Hero _hero;
+        private ArmorManager _armorManager;
+        private IWalletManager _wallet;
+        private IGameProgressSave _save;
+        private IProgressPreferences _preferences;
+        private bool _isShopOpen;
 
         public bool IsShopOpen => _isShopOpen;
 
         public List<ShopItemData> ShopItems => _shopItems;
+
+        public void ConfigureDependencies(Hero hero,
+            ArmorManager armorManager,
+            IWalletManager wallet,
+            IGameProgressSave save,
+            IProgressPreferences preferences,
+            MiniMapController miniMapController,
+            AggregatedInputProvider inputProvider)
+        {
+            _hero = hero;
+            _armorManager = armorManager;
+            _wallet = wallet;
+            _save = save;
+            _preferences = preferences;
+            _miniMapController ??= miniMapController;
+            _inputProvider ??= inputProvider;
+            _shopItems ??= new List<ShopItemData>();
+
+            foreach (ShopItemData item in _shopItems)
+            {
+                item?.Configure(_wallet, _save, _preferences, _hero, _armorManager);
+                item?.MigrateArmorUsageKey();
+            }
+
+            _purchaseHandler = new ShopItemPurchaseHandler(
+                _hero,
+                _armorManager,
+                _shopItems,
+                _wallet,
+                _save,
+                _preferences);
+        }
 
         public void OpenShop()
         {
@@ -38,10 +78,10 @@ namespace Controller.Shop
             gameObject.SetActive(true);
             EnsureInitialized();
             _miniMapController?.CloseMiniMap();
-            _navigationController.Reset();
+            _navigationController?.Reset();
             SetShopInputMode(true);
-            _presenter.UpdateUI();
-            _presenter.UpdateDetailsPanel();
+            _presenter?.UpdateUI();
+            _presenter?.UpdateDetailsPanel();
         }
 
         public void CloseShop()
@@ -63,9 +103,15 @@ namespace Controller.Shop
 
         private void Start()
         {
+            if (_purchaseHandler == null)
+            {
+                Debug.LogError("ShopManager dependencies were not configured by GameBootstrapper.", this);
+                enabled = false;
+                return;
+            }
+
             Initialize();
             LoadShopPurchases();
-            InitializeShopSaveManager();
         }
 
         private void Update()
@@ -81,6 +127,7 @@ namespace Controller.Shop
         private void OnDestroy()
         {
             UnbindItemViews();
+
             if (_closeButton != null)
             {
                 _closeButton.onClick.RemoveListener(CloseShop);
@@ -98,45 +145,27 @@ namespace Controller.Shop
 
         private void Initialize()
         {
-            if (_miniMapController == null)
-            {
-                _miniMapController = FindFirstObjectByType<MiniMapController>();
-            }
-
             if (_closeButton != null)
             {
                 _closeButton.onClick.RemoveListener(CloseShop);
                 _closeButton.onClick.AddListener(CloseShop);
             }
 
+            _uiManager ??= GetComponentInChildren<ShopUIManager>(true);
             if (_uiManager == null)
             {
-                _uiManager = GetComponentInChildren<ShopView>(true);
+                Debug.LogError("ShopUIManager was not found in the shop hierarchy.", this);
+                return;
             }
 
-            if (_uiManager != null && _uiManager.BuyButton != null)
+            _uiManager.ConfigureWallet(_wallet);
+            _uiManager.OnCurrencyTabClicked -= HandleCurrencyTabClick;
+            _uiManager.OnCurrencyTabClicked += HandleCurrencyTabClick;
+
+            if (_uiManager.BuyButton != null)
             {
                 _uiManager.BuyButton.onClick.RemoveListener(ConfirmPurchase);
                 _uiManager.BuyButton.onClick.AddListener(ConfirmPurchase);
-            }
-
-            Hero hero = FindFirstObjectByType<Hero>();
-            ArmorManager armorManager = FindFirstObjectByType<ArmorManager>();
-            _purchaseHandler = new ShopItemPurchaseHandler(hero, armorManager, this, () => WalletManager.Instance);
-            if (_uiManager == null)
-            {
-                _uiManager = GetComponentInChildren<ShopView>(true);
-            }
-
-            if (_uiManager != null)
-            {
-                _uiManager.OnCurrencyTabClicked -= HandleCurrencyTabClick;
-                _uiManager.OnCurrencyTabClicked += HandleCurrencyTabClick;
-                if (_uiManager.BuyButton != null)
-                {
-                    _uiManager.BuyButton.onClick.RemoveListener(ConfirmPurchase);
-                    _uiManager.BuyButton.onClick.AddListener(ConfirmPurchase);
-                }
             }
 
             FindInputProvider();
@@ -146,58 +175,39 @@ namespace Controller.Shop
 
         private void EnsureInitialized()
         {
-            if (_miniMapController == null)
-            {
-                _miniMapController = FindFirstObjectByType<MiniMapController>();
-            }
-
             if (_navigationController == null)
             {
-                InitializeNavigation();
+                Initialize();
             }
 
-            if (_uiManager == null)
-            {
-                _uiManager = GetComponentInChildren<ShopView>(true);
-            }
-
-            if (_purchaseHandler == null)
-            {
-                Hero hero = FindFirstObjectByType<Hero>();
-                ArmorManager armorManager = FindFirstObjectByType<ArmorManager>();
-                _purchaseHandler = new ShopItemPurchaseHandler(hero, armorManager, this, () => WalletManager.Instance);
-            }
-
-            _presenter = new ShopSelectionPresenter(_uiManager, _navigationController);
-            FindInputProvider();
+            _presenter ??= new ShopSelectionPresenter(_uiManager, _navigationController);
         }
 
         private void FindInputProvider()
         {
-            if (_inputProvider == null)
-            {
-                _inputProvider = FindFirstObjectByType<AggregatedInputProvider>();
-            }
-
             _input = _inputProvider;
-        }
-
-        private void InitializeShopSaveManager()
-        {
-            if (ShopPurchaseHistory.Instance == null)
-            {
-                GameObject managerObject = new GameObject("ShopSaveManager");
-                managerObject.AddComponent<ShopPurchaseHistory>();
-                DontDestroyOnLoad(managerObject);
-            }
-
-            ShopPurchaseHistory.Instance?.LoadAllPurchases();
         }
 
         private void LoadShopPurchases()
         {
-            new ShopCatalog(_shopItems).RestorePurchases(SaveSystem.Instance?.CurrentSave?.Purchases);
+            if (_save != null && _save.HasSave() && _save.CurrentSave?.Purchases != null)
+            {
+                foreach (ShopItemData item in _shopItems)
+                {
+                    if (item != null && item.HasLegacyPurchaseRecord()
+                        && item.ItemId != ShopItemIds.ActivateLastChance
+                        && item.ItemId != ShopItemIds.RestoreArmor)
+                    {
+                        _save.MarkItemPurchased(item.ItemId);
+                    }
+                }
+
+                new ShopCatalog(_shopItems).RestorePurchases(_save.CurrentSave.Purchases);
+            }
+
             _uiManager?.RefreshItemViews();
+            _presenter?.UpdateUI();
+            _presenter?.UpdateDetailsPanel();
         }
 
         private void InitializeNavigation()
@@ -214,19 +224,21 @@ namespace Controller.Shop
                 return;
             }
 
-            var itemsByCurrency = new ShopCatalog(_shopItems).GroupByCurrency();
-            foreach (KeyValuePair<CoinType, List<ShopItemData>> kvp in itemsByCurrency)
+            Dictionary<CoinType, List<ShopItemData>> itemsByCurrency = new ShopCatalog(_shopItems).GroupByCurrency();
+            foreach (KeyValuePair<CoinType, List<ShopItemData>> group in itemsByCurrency)
             {
-                for (int i = 0; i < kvp.Value.Count; i++)
+                for (int index = 0; index < group.Value.Count; index++)
                 {
-                    ShopItemView itemView = _uiManager.GetItemView(kvp.Key, i);
-                    if (itemView != null)
+                    ShopItemView itemView = _uiManager.GetItemView(group.Key, index);
+                    if (itemView == null)
                     {
-                        itemView.Initialize(kvp.Value[i]);
-                        itemView.OnPointerSelected -= HandlePointerSelection;
-                        itemView.OnPointerSelected += HandlePointerSelection;
-                        _boundViews.Add(itemView);
+                        continue;
                     }
+
+                    itemView.Initialize(group.Value[index]);
+                    itemView.OnPointerSelected -= HandlePointerSelection;
+                    itemView.OnPointerSelected += HandlePointerSelection;
+                    _boundViews.Add(itemView);
                 }
             }
         }
@@ -246,12 +258,9 @@ namespace Controller.Shop
 
         private void HandlePointerSelection(IShopItem selectedItem)
         {
-            if (_navigationController == null || selectedItem == null)
-            {
-                return;
-            }
-
-            if (_navigationController.TrySetSelectedItem(selectedItem))
+            if (_navigationController != null
+                && selectedItem != null
+                && _navigationController.TrySetSelectedItem(selectedItem))
             {
                 OnNavigationChanged();
             }
@@ -269,6 +278,7 @@ namespace Controller.Shop
         {
             Vector2 input = new Vector2(Input.GetAxisRaw(HorizontalAxisName), Input.GetAxisRaw(VerticalAxisName));
             HandleShopInput(input);
+
             if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
             {
                 PurchaseSelectedItemIfPossible();
@@ -282,12 +292,7 @@ namespace Controller.Shop
 
         private void HandleShopInput(Vector2 input)
         {
-            if (_navigationController == null)
-            {
-                return;
-            }
-
-            if (_navigationController.TryMove(input))
+            if (_navigationController != null && _navigationController.TryMove(input))
             {
                 OnNavigationChanged();
             }
@@ -295,8 +300,8 @@ namespace Controller.Shop
 
         private void OnNavigationChanged()
         {
-            _presenter.UpdateUI();
-            _presenter.UpdateDetailsPanel();
+            _presenter?.UpdateUI();
+            _presenter?.UpdateDetailsPanel();
         }
 
         private void PurchaseSelectedItemIfPossible()
@@ -309,11 +314,11 @@ namespace Controller.Shop
 
             if (item.CanBePurchased() == false)
             {
-                _presenter.ShowCannotPurchaseMessage(item);
+                _presenter?.ShowCannotPurchaseMessage(item);
                 return;
             }
 
-            bool success = _purchaseHandler.TryPurchaseItem(item.ItemId);
+            bool success = _purchaseHandler != null && _purchaseHandler.TryPurchaseItem(item.ItemId);
             bool isEnglish = LocalizationManager.CurrentLanguage == GameLanguage.English;
             if (success == false)
             {
@@ -323,39 +328,16 @@ namespace Controller.Shop
                 return;
             }
 
-            item.Purchase();
             _uiManager?.ShowPurchaseMessage(isEnglish
                 ? "Purchase successful"
                 : "Покупка успешна");
             _uiManager?.RefreshLastChanceItems();
-            _presenter.UpdateUI();
-            _presenter.UpdateDetailsPanel();
-            SaveGameImmediately();
-        }
-
-        private void SaveGameImmediately()
-        {
-            Hero hero = FindFirstObjectByType<Hero>();
-            if (hero == null || SaveSystem.Instance == null)
-            {
-                return;
-            }
-
-            if (hero.AbilityManager != null)
-            {
-                SaveSystem.Instance.UpdateAbilityData(hero.AbilityManager);
-            }
-
-            SaveSystem.Instance.SaveGame(string.Empty, hero.transform.position);
+            _presenter?.UpdateUI();
+            _presenter?.UpdateDetailsPanel();
         }
 
         private void SetShopInputMode(bool isShopOpen)
         {
-            if (_inputProvider == null)
-            {
-                _inputProvider = FindFirstObjectByType<AggregatedInputProvider>();
-            }
-
             _inputProvider?.SetShopMode(isShopOpen);
         }
     }

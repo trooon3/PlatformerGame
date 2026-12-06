@@ -8,29 +8,35 @@ namespace Controller
     {
         [SerializeField]
         private CoinDisplay[] _coinDisplays;
+        private IWalletManager _wallet;
+
+        public void ConfigureWallet(IWalletManager wallet)
+        {
+            _wallet = wallet;
+        }
 
         private void Start()
         {
-            if (WalletManager.Instance == null)
+            if (_wallet == null)
             {
                 return;
             }
 
-            WalletManager.Instance.OnCoinsChanged += OnCoinsChanged;
+            _wallet.OnCoinsChanged += OnCoinsChanged;
             InitializeDisplay();
         }
 
         private void OnDestroy()
         {
-            if (WalletManager.Instance != null)
+            if (_wallet != null)
             {
-                WalletManager.Instance.OnCoinsChanged -= OnCoinsChanged;
+                _wallet.OnCoinsChanged -= OnCoinsChanged;
             }
         }
 
         private void InitializeDisplay()
         {
-            if (_coinDisplays == null || WalletManager.Instance == null)
+            if (_coinDisplays == null || _wallet == null)
             {
                 return;
             }
@@ -42,7 +48,7 @@ namespace Controller
                     continue;
                 }
 
-                int currentCoins = WalletManager.Instance.GetCoins(display.CoinType);
+                int currentCoins = _wallet.GetCoins(display.CoinType);
                 UpdateCoinDisplay(display, currentCoins);
             }
         }

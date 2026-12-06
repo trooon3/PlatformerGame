@@ -319,7 +319,6 @@ namespace GameLogic
                 return;
             }
 
-            PersistentWallet.Instance?.LoadCoinsFromSave(saveData.WalletBalance);
             if (GameLogic.WalletManager.Instance != null)
             {
                 GameLogic.WalletManager.Instance.LoadFromSaveData(saveData.WalletBalance);

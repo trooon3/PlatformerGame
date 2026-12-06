@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using DoorControl;
-using Controller;
 using GeneralLogicEnemies;
 using Player;
 using UnityEngine;
@@ -58,12 +57,6 @@ namespace GameLogic
 
         private void UpdateCoinData(GameSaveData save)
         {
-            if (PersistentWallet.Instance != null)
-            {
-                save.WalletBalance = PersistentWallet.Instance.CurrentCoins;
-                return;
-            }
-
             if (WalletManager.Instance == null)
             {
                 return;

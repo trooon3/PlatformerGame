@@ -7,6 +7,8 @@ namespace GameLogic
     public sealed class GameSession : MonoBehaviour
     {
         private const string MainMenuSceneName = "MainMenu";
+        private const string ArmorUsesKey = "ArmorPlates_Used";
+        private const string LegacyArmorUsesKey = "ArmorPlatesUsed";
         [SerializeField]
         private bool _shouldStartNewGame = false;
         private IGameProgressSave _save;
@@ -20,7 +22,8 @@ namespace GameLogic
             _worldProgress.ResetGameState();
             _shouldStartNewGame = false;
             _preferences.DeleteKey("LastChance_Active");
-            _preferences.DeleteKey("ArmorPlates_Used");
+            _preferences.DeleteKey(ArmorUsesKey);
+            _preferences.DeleteKey(LegacyArmorUsesKey);
             _preferences.Save();
             _save?.DeleteSaveData();
             ResetKeyCollectionUI();

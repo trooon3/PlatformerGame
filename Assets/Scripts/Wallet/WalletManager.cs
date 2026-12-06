@@ -8,6 +8,9 @@ namespace GameLogic
     {
         private const int DefaultCoinAmount = 0;
         private const int MinimumCoinAmount = 0;
+        private const string LegacyWalletSaveKey = "PlayerCoins";
+        private const string WalletMigrationKey = "PlayerCoins_MigratedToWallet";
+        private const int MigrationCompletedValue = 1;
         private readonly Dictionary<CoinType, int> _coins = new Dictionary<CoinType, int>();
         private IWalletBalanceStore _storage;
 
@@ -131,6 +134,36 @@ namespace GameLogic
             }
 
             LoadWallet();
+            MigrateLegacyWalletData();
+        }
+
+        private void MigrateLegacyWalletData()
+        {
+            IProgressPreferences preferences = GameServices.Preferences;
+            if (preferences.GetInt(WalletMigrationKey, 0) == MigrationCompletedValue)
+            {
+                return;
+            }
+
+            if (preferences.HasKey(LegacyWalletSaveKey))
+            {
+                string json = preferences.GetString(LegacyWalletSaveKey, string.Empty);
+                if (string.IsNullOrEmpty(json) == false)
+                {
+                    CoinData legacyCoins = JsonUtility.FromJson<CoinData>(json);
+                    bool hasWalletBalance = _coins[CoinType.Bronze] > MinimumCoinAmount
+                        || _coins[CoinType.Silver] > MinimumCoinAmount
+                        || _coins[CoinType.Gold] > MinimumCoinAmount;
+
+                    if (legacyCoins.IsInitialized && hasWalletBalance == false)
+                    {
+                        LoadFromSaveData(legacyCoins);
+                    }
+                }
+            }
+
+            preferences.SetInt(WalletMigrationKey, MigrationCompletedValue);
+            preferences.Save();
         }
 
         private void SetCoins(CoinType type, int amount)

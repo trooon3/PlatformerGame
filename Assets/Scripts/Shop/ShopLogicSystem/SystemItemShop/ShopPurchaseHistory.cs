@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Controller.Shop
 {
+    [DisallowMultipleComponent]
     public sealed class ShopPurchaseHistory : MonoBehaviour
     {
         private const string ShopItemKeyPrefix = "ShopItem_";
@@ -11,50 +12,53 @@ namespace Controller.Shop
         private const string ShopItemKeysList = "ShopItemKeys";
         private const int PurchasedValue = 1;
         private const int NotPurchasedValue = 0;
+
         private IProgressPreferences _preferences;
         private IGameProgressSave _save;
 
-        public static ShopPurchaseHistory Instance { get; private set; }
+        public void Configure(IProgressPreferences preferences, IGameProgressSave save)
+        {
+            _preferences = preferences;
+            _save = save;
+        }
 
         public void OnItemPurchased(string itemId, AbilityManager abilityManager)
         {
-            if (string.IsNullOrEmpty(itemId))
+            if (string.IsNullOrWhiteSpace(itemId))
             {
                 return;
             }
 
-            _preferences.SetInt(GetPurchaseKey(itemId), PurchasedValue);
-            AppendItemKey(itemId);
-            _preferences.Save();
-            if (abilityManager != null && _save != null)
+            if (_preferences != null)
             {
-                _save.UpdateAbilityData(abilityManager);
+                _preferences.SetInt(GetPurchaseKey(itemId), PurchasedValue);
+                AppendItemKey(itemId);
+                _preferences.Save();
             }
+
+            _save?.MarkItemPurchased(itemId);
+            _save?.UpdateAbilityData(abilityManager);
         }
 
         public bool IsItemPurchased(string itemId)
         {
-            if (string.IsNullOrEmpty(itemId))
+            if (string.IsNullOrWhiteSpace(itemId))
             {
                 return false;
             }
 
-            if (_preferences.HasKey(GetPurchaseKey(itemId)))
+            if (_preferences != null && _preferences.HasKey(GetPurchaseKey(itemId)))
             {
                 return _preferences.GetInt(GetPurchaseKey(itemId), NotPurchasedValue) == PurchasedValue;
             }
 
-            return _save != null && _save.CurrentSave?.Purchases != null && _save.CurrentSave.Purchases.Contains(itemId);
+            return _save?.CurrentSave?.Purchases != null
+                && _save.CurrentSave.Purchases.Contains(itemId);
         }
 
         public void LoadAllPurchases()
         {
-            if (_save == null || _save.CurrentSave == null)
-            {
-                return;
-            }
-
-            if (_save.CurrentSave.Purchases == null)
+            if (_preferences == null || _save?.CurrentSave?.Purchases == null)
             {
                 return;
             }
@@ -70,6 +74,11 @@ namespace Controller.Shop
 
         public void ResetAllPurchases()
         {
+            if (_preferences == null)
+            {
+                return;
+            }
+
             string keysRaw = _preferences.GetString(ShopItemKeysList, string.Empty);
             string[] keys = keysRaw.Split(',');
             foreach (string key in keys)
@@ -86,44 +95,6 @@ namespace Controller.Shop
             _preferences.Save();
         }
 
-        public void SetPreferences(IProgressPreferences preferences)
-        {
-            _preferences = preferences ?? throw new System.ArgumentNullException(nameof(preferences));
-        }
-
-        public void SetSave(IGameProgressSave save)
-        {
-            _save = save;
-        }
-
-        private void OnDestroy()
-        {
-            GameSaveConnections.Disconnect(SetSave);
-            if (Instance == this)
-            {
-                Instance = null;
-            }
-        }
-
-        private void Awake()
-        {
-            _preferences ??= GameServices.Preferences;
-            InitializeSingleton();
-        }
-
-        private void InitializeSingleton()
-        {
-            if (Instance == null)
-            {
-                Instance = this;
-                GameSaveConnections.Connect(SetSave);
-                DontDestroyOnLoad(gameObject);
-                return;
-            }
-
-            Destroy(gameObject);
-        }
-
         private string GetPurchaseKey(string itemId)
         {
             return $"{ShopItemKeyPrefix}{itemId}{ShopItemKeySuffix}";
@@ -137,9 +108,7 @@ namespace Controller.Shop
                 return;
             }
 
-            string separator = string.IsNullOrEmpty(currentKeys)
-                ? string.Empty
-                : ",";
+            string separator = string.IsNullOrEmpty(currentKeys) ? string.Empty : ",";
             _preferences.SetString(ShopItemKeysList, $"{currentKeys}{separator}{itemId}");
         }
     }

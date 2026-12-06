@@ -68,9 +68,47 @@ namespace Controller.Shop
         private CoinType _currentCurrency = CoinType.Bronze;
         private bool _isInitialized;
         private ShopItemDetailsView _details;
+        private IWalletManager _wallet;
 
         public event Action<CoinType> OnCurrencyTabClicked;
         public Button BuyButton => _buyButton;
+
+        public void ConfigureWallet(IWalletManager wallet)
+        {
+            if (_wallet == wallet)
+            {
+                return;
+            }
+
+            if (_wallet != null)
+            {
+                _wallet.OnCoinsChanged -= HandleCoinsChanged;
+            }
+
+            _wallet = wallet;
+            if (_wallet != null)
+            {
+                _wallet.OnCoinsChanged += HandleCoinsChanged;
+            }
+
+            UpdateCurrencyDisplay();
+        }
+
+        private void OnDestroy()
+        {
+            if (_wallet != null)
+            {
+                _wallet.OnCoinsChanged -= HandleCoinsChanged;
+            }
+        }
+
+        private void HandleCoinsChanged(CoinType currency, int amount)
+        {
+            if (currency == _currentCurrency && _currentCurrencyText != null)
+            {
+                _currentCurrencyText.text = amount.ToString();
+            }
+        }
 
         private ShopItemDetailsView Details => _details ??= new ShopItemDetailsView(_detailsNameText,
         _detailsTitleDivider,
@@ -293,12 +331,12 @@ namespace Controller.Shop
 
         private void UpdateCurrencyDisplay()
         {
-            if (WalletManager.Instance == null || _currentCurrencyText == null)
+            if (_wallet == null || _currentCurrencyText == null)
             {
                 return;
             }
 
-            _currentCurrencyText.text = WalletManager.Instance.GetCoins(_currentCurrency).ToString();
+            _currentCurrencyText.text = _wallet.GetCoins(_currentCurrency).ToString();
             if (_currentCurrencyIcon != null)
             {
                 _currentCurrencyIcon.sprite = GetCurrencySprite(_currentCurrency);

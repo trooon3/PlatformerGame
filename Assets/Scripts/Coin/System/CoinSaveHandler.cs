@@ -32,7 +32,6 @@ namespace Controller
 
         private void InitializeFromSave(CoinData savedCoins)
         {
-            PersistentWallet.Instance?.LoadFromSaveData(savedCoins);
             WalletManager.Instance?.LoadFromSaveData(savedCoins);
         }
     }

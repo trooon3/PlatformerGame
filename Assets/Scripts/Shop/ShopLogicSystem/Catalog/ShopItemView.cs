@@ -1,6 +1,4 @@
 using System;
-using Player;
-using Player.Abilities;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -9,7 +7,6 @@ namespace Controller.Shop
 {
     public sealed class ShopItemView : MonoBehaviour, IPointerClickHandler
     {
-        private readonly Color _overlayColor = new Color(0f, 1f, 0f, 0.2f);
         [SerializeField]
         private Image _iconImage;
         private Color _originalIconColor;
@@ -97,18 +94,5 @@ namespace Controller.Shop
             }
         }
 
-        private bool IsLastChanceActive()
-        {
-            AbilityManager abilityManager = FindAbilityManager();
-            return abilityManager != null && abilityManager.IsLastChanceActive;
-        }
-
-        private AbilityManager FindAbilityManager()
-        {
-            Hero hero = FindFirstObjectByType<Hero>();
-            return hero != null
-                ? hero.AbilityManager
-                : null;
-        }
     }
 }

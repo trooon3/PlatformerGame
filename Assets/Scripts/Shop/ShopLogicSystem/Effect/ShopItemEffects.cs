@@ -23,6 +23,12 @@ namespace Controller.Shop
 
         public void Apply(string itemId)
         {
+            if (itemId == ShopItemIds.RestoreArmor)
+            {
+                RestoreArmor();
+                return;
+            }
+
             if (_abilityManager == null)
             {
                 return;
@@ -48,9 +54,6 @@ namespace Controller.Shop
                     break;
                 case ShopItemIds.ActivateLastChance:
                     _abilityManager.PurchaseLastChance();
-                    break;
-                case ShopItemIds.RestoreArmor:
-                    RestoreArmor();
                     break;
                 case ShopItemIds.UnlockSkeletonDamageBonus:
                     _abilityManager.UnlockSkeletonDamageBonus();
